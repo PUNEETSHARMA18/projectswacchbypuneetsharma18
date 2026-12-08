@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Swachh — Smart Waste Collection, Disposal Guide &amp; Sanitation Contact Hub</title>
+  <meta
+    name="description"
+    content="Improve local waste collection, look up responsible disposal instructions for every waste category, and connect directly with sanitation authorities."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="utility-bar" role="region" aria-label="Sanitation helpline quick bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__status">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Swachh Civic Helpline: <strong>1969</strong> &bull; Municipal Sanitation Control Room: <strong>1800-11-3600</strong></span>
+      </div>
+      <div class="utility-bar__actions">
+        <button type="button" class="utility-link" data-open-contact-menu>
+          Open Direct Contact Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Project Swachh Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#15803D" />
+            <path d="M18 8C13.5 11.4 11 15.2 11 19.2C11 23.1 14.1 26.2 18 26.2C21.9 26.2 25 23.1 25 19.2C25 15.2 22.5 11.4 18 8Z" fill="#DCFCE7" />
+            <path d="M18 13.5V24.5M18 18.5L21.5 15.5M18 20.8L14.5 17.8" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Project Swachh</strong>
+          <small>Civic Waste &amp; Sanitation Portal</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#collection" class="nav-link">Waste Collection</a>
+        <a href="#disposal-guide" class="nav-link">Disposal Guide</a>
+        <a href="#authorities" class="nav-link">Sanitation Authorities</a>
+        <a href="#my-tickets" class="nav-link">My Requests <span class="badge-count" id="nav-ticket-count">0</span></a>
+      </nav>
+
+      <div class="header-cta">
+        <button type="button" class="btn btn-primary btn-contact-trigger" data-open-contact-menu>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Contact Authorities
+        </button>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <a href="#collection" class="mobile-nav-link">Waste Collection &amp; Pickups</a>
+      <a href="#disposal-guide" class="mobile-nav-link">Responsible Disposal Guide</a>
+      <a href="#authorities" class="mobile-nav-link">Sanitation Authorities Directory</a>
+      <a href="#my-tickets" class="mobile-nav-link">My Requests &amp; Tickets</a>
+      <button type="button" class="btn btn-primary btn-full" data-open-contact-menu>
+        Direct Contact Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Cleaner Streets &bull; Smarter Segregation &bull; Faster Action</span>
+          <h1>Responsible waste disposal &amp; direct sanitation support in one place.</h1>
+          <p class="hero-subtitle">
+            Check your ward’s collection schedule, look up exact disposal rules for every type of waste,
+            and reach your local sanitation officers directly by phone, WhatsApp, email, or tracked grievance ticket.
+          </p>
+
+          <!-- Instant "Which Bin?" Search Bar -->
+          <form class="hero-search" id="hero-search-form" role="search" aria-label="Search waste item disposal guide">
+            <label for="hero-waste-search" class="sr-only">Search any waste item (e.g. battery, plastic bottle, pizza box)</label>
+            <div class="hero-search__input-wrap">
+              <svg class="icon hero-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="hero-waste-search"
+                placeholder="Search any waste item (e.g., battery, food scraps, medicine, e-waste)..."
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Find Disposal Rule</button>
+          </form>
+
+          <div class="quick-chips" aria-label="Popular waste searches">
+            <span>Quick lookup:</span>
+            <button type="button" class="chip" data-quick-search="battery">Used Batteries</button>
+            <button type="button" class="chip" data-quick-search="medicine">Expired Medicine</button>
+            <button type="button" class="chip" data-quick-search="plastic">Plastic Packaging</button>
+            <button type="button" class="chip" data-quick-search="kitchen">Kitchen Scraps</button>
+            <button type="button" class="chip" data-quick-search="glass">Broken Glass</button>
+          </div>
+        </div>
+
+        <!-- Hero Action Card -->
+        <aside class="hero-card" aria-label="Quick civic actions">
+          <div class="hero-card__header">
+            <h2>Quick Civic Actions</h2>
+            <span class="status-pill">24&times;7 Control Room Active</span>
+          </div>
+
+          <div class="ward-selector-box">
+            <label for="active-ward-select">Your Active Ward / Zone</label>
+            <select id="active-ward-select"></select>
+            <p class="ward-next-pickup" id="ward-next-summary"></p>
+          </div>
+
+          <div class="hero-action-grid">
+            <button type="button" class="action-tile action-tile--urgent" data-open-contact-menu>
+              <span class="action-tile__icon" aria-hidden="true">&#128222;</span>
+              <span>
+                <strong>Direct Authority Contact</strong>
+                <small>Call, WhatsApp, or escalate to Ward Officer</small>
+              </span>
+            </button>
+
+            <a href="#report-issue" class="action-tile" data-prefill-issue="missed-pickup">
+              <span class="action-tile__icon" aria-hidden="true">&#128667;</span>
+              <span>
+                <strong>Report Missed Collection</strong>
+                <small>Log overflowing bin or skipped van</small>
+              </span>
+            </a>
+
+            <a href="#request-pickup" class="action-tile">
+              <span class="action-tile__icon" aria-hidden="true">&#128230;</span>
+              <span>
+                <strong>Schedule Bulk / E-Waste Pickup</strong>
+                <small>Request doorstep special van pickup</small>
+              </span>
+            </a>
+
+            <a href="#disposal-guide" class="action-tile">
+              <span class="action-tile__icon" aria-hidden="true">&#9851;&#65039;</span>
+              <span>
+                <strong>6-Category Disposal Guide</strong>
+                <small>Wet, Dry, E-Waste, Hazardous, Sanitary &amp; C&amp;D</small>
+              </span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Impact / Overview Strip -->
+    <section class="stats-strip" aria-label="Waste management pillars">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong>6 Waste Streams</strong>
+          <span>Clear bin color-coding &amp; step-by-step prep</span>
+        </div>
+        <div class="stat-item">
+          <strong>Ward-Wise Timings</strong>
+          <span>Door-to-door wet, dry &amp; e-waste schedules</span>
+        </div>
+        <div class="stat-item">
+          <strong>Direct Escalation</strong>
+          <span>Ward Supervisor &rarr; Inspector &rarr; Zonal Officer</span>
+        </div>
+        <div class="stat-item">
+          <strong>Tracked Requests</strong>
+          <span>Instant ticket ID &amp; shareable complaint summary</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Improve Waste Collection -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">01 &bull; Smart Collection</span>
+            <h2>Ward Collection Schedule &amp; Pickup Coordination</h2>
+            <p>
+              Keep your neighborhood clean by aligning household handovers with ward collection vans,
+              scheduling special pickups, and reporting missed routes right away.
+            </p>
+          </div>
+          <div class="ward-inline-picker">
+            <label for="schedule-ward-filter">Viewing Ward:</label>
+            <select id="schedule-ward-filter"></select>
+          </div>
+        </div>
+
+        <!-- Ward Van Status & Schedule Cards -->
+        <div class="collection-layout">
+          <div class="schedule-panel card">
+            <div class="card-header">
+              <div>
+                <h3 id="schedule-ward-title">Ward Schedule</h3>
+                <p id="schedule-ward-meta" class="muted"></p>
+              </div>
+              <span class="badge badge--green" id="van-status-badge">Active Route</span>
+            </div>
+
+            <div class="schedule-table-wrap">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Waste Stream</th>
+                    <th>Collection Days</th>
+                    <th>Time Window</th>
+                    <th>Vehicle / Drop-off</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="collection-tips">
+              <h4>Collection Readiness Checklist</h4>
+              <ul class="checklist" id="readiness-checklist">
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="separate-bins" />
+                    <span>Separate Wet (Green) and Dry (Blue) waste before morning bell</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="rinse-dry" />
+                    <span>Rinse &amp; dry milk packets, cans, and food containers before recycling</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="wrap-sanitary" />
+                    <span>Wrap sanitary/sharp waste securely and mark with a red dot/cross</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="hold-ewaste" />
+                    <span>Store batteries &amp; electronics separately for E-Waste collection</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pickup & Issue Reporting Tabs -->
+          <div class="forms-panel card" id="request-pickup">
+            <div class="tab-bar" role="tablist" aria-label="Collection actions">
+              <button
+                type="button"
+                class="tab-btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="pickup-form"
+                id="tab-pickup"
+              >
+                Request Special Pickup
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="report-issue"
+                id="tab-report"
+              >
+                Report Sanitation Issue
+              </button>
+            </div>
+
+            <!-- Form 1: Special / Bulk / E-Waste Pickup -->
+            <form id="pickup-form" class="civic-form" aria-labelledby="tab-pickup">
+              <p class="form-intro">
+                Need pickup for e-waste, garden trimmings, bulk furniture, or society compostable waste? Book a municipal collection slot.
+              </p>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="pickup-name">Your Name</label>
+                  <input type="text" id="pickup-name" required placeholder="e.g., Puneet Sharma" />
+                </div>
+                <div class="form-field">
+                  <label for="pickup-phone">Phone Number</label>
+                  <input type="tel" id="pickup-phone" required placeholder="e.g., 9876543210" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="pickup-ward">Ward / Zone</label>
+                  <select id="pickup-ward" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="pickup-type">Waste Category</label>
+                  <select id="pickup-type" required>
+                    <option value="E-Waste (Electronics &amp; Batteries)">E-Waste (Electronics &amp; Batteries)</option>
+                    <option value="Bulk Household Waste (Furniture / Mattresses)">Bulk Household Waste (Furniture / Mattresses)</option>
+                    <option value="Garden &amp; Green Waste">Garden &amp; Green Waste</option>
+                    <option value="Construction &amp; Demolition (Small Batch)">Construction &amp; Demolition (Small Batch)</option>
+                    <option value="Society Dry Recyclables">Society Dry Recyclables</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="pickup-date">Preferred Date</label>
+                  <input type="date" id="pickup-date" required />
+                </div>
+                <div class="form-field">
+                  <label for="pickup-slot">Preferred Slot</label>
+                  <select id="pickup-slot" required>
+                    <option value="Morning (7:30 AM - 11:00 AM)">Morning (7:30 AM - 11:00 AM)</option>
+                    <option value="Afternoon (12:00 PM - 3:30 PM)">Afternoon (12:00 PM - 3:30 PM)</option>
+                    <option value="Evening (4:00 PM - 6:30 PM)">Evening (4:00 PM - 6:30 PM)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="pickup-address">Pickup Address &amp; Landmark</label>
+                <textarea id="pickup-address" rows="2" required placeholder="House/Flat No., Street, Nearest Landmark"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Schedule Collection Request</button>
+            </form>
+
+            <!-- Form 2: Report Missed Collection / Overflowing Bin -->
+            <form id="report-issue" class="civic-form" aria-labelledby="tab-report" hidden>
+              <p class="form-intro">
+                Report missed door-to-door pickup, overflowing public bins, illegal dumping, or blocked drains. Generates a shareable ticket routed to your Ward Officer.
+              </p>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="issue-category">Issue Type</label>
+                  <select id="issue-category" required>
+                    <option value="Missed Door-to-Door Collection">Missed Door-to-Door Collection</option>
+                    <option value="Overflowing Public Dustbin">Overflowing Public Dustbin</option>
+                    <option value="Illegal Garbage Dumping">Illegal Garbage Dumping</option>
+                    <option value="Blocked Drain / Street Sweeping Needed">Blocked Drain / Street Sweeping Needed</option>
+                    <option value="Dead Animal / Biohazard Cleanup">Dead Animal / Biohazard Cleanup</option>
+                    <option value="Sanitation Van Misconduct / Refusal">Sanitation Van Misconduct / Refusal</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="issue-urgency">Urgency</label>
+                  <select id="issue-urgency" required>
+                    <option value="Standard (24 hrs)">Standard (24 hrs)</option>
+                    <option value="High (Same Day)">High (Same Day)</option>
+                    <option value="Urgent Biohazard (Within 4 hrs)">Urgent Biohazard (Within 4 hrs)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="issue-ward">Ward / Zone</label>
+                  <select id="issue-ward" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="issue-contact">Your Name &amp; Phone</label>
+                  <input type="text" id="issue-contact" required placeholder="e.g., Puneet - 9876543210" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="issue-location">Exact Location / Landmark</label>
+                <input type="text" id="issue-location" required placeholder="Street corner, market gate, pole number..." />
+              </div>
+              <div class="form-field">
+                <label for="issue-details">Details</label>
+                <textarea id="issue-details" rows="2" required placeholder="Describe what happened and since when..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-danger btn-full">Submit Report &amp; Get Authority Ticket</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Responsible Disposal Guide -->
+    <section class="section section--alt" id="disposal-guide">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">02 &bull; Responsible Disposal</span>
+            <h2>Complete Waste Segregation &amp; Disposal Guide</h2>
+            <p>
+              Every waste type has a safe pathway. Filter by stream or search for a specific item to see bin colors, preparation steps, and what to avoid.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 Core Waste Categories Overview -->
+        <div class="category-cards" id="category-overview-grid"></div>
+
+        <!-- Filter & Search Controls -->
+        <div class="guide-controls card">
+          <div class="guide-search-wrap">
+            <label for="guide-search-input" class="sr-only">Filter disposal items</label>
+            <input
+              type="search"
+              id="guide-search-input"
+              placeholder="Filter items by name, material, or keyword (e.g., oil, diaper, laptop, paint, glass)..."
+            />
+          </div>
+          <div class="filter-pills" id="category-filter-pills" role="group" aria-label="Filter by waste category"></div>
+        </div>
+
+        <!-- Search Results Grid -->
+        <div class="waste-items-grid" id="waste-items-grid" aria-live="polite"></div>
+        <div class="empty-state card" id="waste-empty-state" hidden>
+          <h3>No matching waste item found</h3>
+          <p>Try a broader keyword (like "plastic", "battery", "medical", or "food"), or contact your local sanitation helpdesk for special disposal advice.</p>
+          <button type="button" class="btn btn-secondary" data-open-contact-menu>Ask Sanitation Authority</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Direct Contact with Sanitation Authorities -->
+    <section class="section" id="authorities">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">03 &bull; Direct Access</span>
+            <h2>Sanitation Authorities Contact Directory</h2>
+            <p>
+              Reach municipal sanitation officials directly—no maze of menus. Filter by your ward, tap to call, message on WhatsApp, email, or escalate unresolved complaints.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-contact-menu>
+            Launch Quick Contact Menu
+          </button>
+        </div>
+
+        <!-- Emergency & Helpline Strip -->
+        <div class="helpline-banner">
+          <div class="helpline-card helpline-card--primary">
+            <span class="helpline-badge">National Helpline</span>
+            <h3>Swachhata Civic Helpline</h3>
+            <p>24&times;7 toll-free municipal cleanliness &amp; sanitation complaints</p>
+            <div class="helpline-actions">
+              <a href="tel:1969" class="btn btn-light">Call 1969</a>
+              <button type="button" class="btn btn-outline-light" data-copy-text="1969">Copy Number</button>
+            </div>
+          </div>
+
+          <div class="helpline-card">
+            <span class="helpline-badge">Control Room</span>
+            <h3>Municipal Sanitation Desk</h3>
+            <p>Missed collection vans, street sweeping, and dead-animal removal</p>
+            <div class="helpline-actions">
+              <a href="tel:1800113600" class="btn btn-primary">Call 1800-11-3600</a>
+              <a href="mailto:sanitation.control@swachhcity.gov.in?subject=Urgent%20Sanitation%20Assistance" class="btn btn-secondary">Email Desk</a>
+            </div>
+          </div>
+
+          <div class="helpline-card">
+            <span class="helpline-badge">Hazardous / Biohazard</span>
+            <h3>E-Waste &amp; Bio-Medical Desk</h3>
+            <p>Authorized pickup for batteries, chemicals, and medical sharps</p>
+            <div class="helpline-actions">
+              <a href="tel:+911123456799" class="btn btn-primary">Call +91 11-2345-6799</a>
+              <button type="button" class="btn btn-secondary" data-open-contact-menu>More Contacts</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Directory Search & Ward Filter -->
+        <div class="directory-toolbar card">
+          <div class="directory-toolbar__field">
+            <label for="authority-ward-filter">Filter by Ward / Jurisdiction</label>
+            <select id="authority-ward-filter"></select>
+          </div>
+          <div class="directory-toolbar__field">
+            <label for="authority-search-input">Search Officer, Role, or Department</label>
+            <input type="search" id="authority-search-input" placeholder="e.g., Sanitary Inspector, E-Waste, Zone North..." />
+          </div>
+        </div>
+
+        <!-- Officer Cards Grid -->
+        <div class="authorities-grid" id="authorities-grid"></div>
+
+        <!-- Escalation Matrix -->
+        <div class="escalation-box card">
+          <div class="escalation-header">
+            <h3>3-Tier Grievance Escalation Matrix</h3>
+            <p class="muted">If a sanitation issue is not resolved within the SLA window, escalate directly to the next tier.</p>
+          </div>
+          <div class="escalation-steps">
+            <div class="escalation-step">
+              <span class="step-num">Level 1</span>
+              <h4>Ward Sanitary Supervisor</h4>
+              <p>Missed doorstep pickup, daily street sweeping, local bin overflow.</p>
+              <span class="sla-tag">SLA: 12 Hours</span>
+            </div>
+            <div class="escalation-step">
+              <span class="step-num">Level 2</span>
+              <h4>Zonal Sanitary Inspector</h4>
+              <p>Repeated missed routes, illegal dumping hotspots, drain desilting.</p>
+              <span class="sla-tag">SLA: 24 Hours</span>
+            </div>
+            <div class="escalation-step">
+              <span class="step-num">Level 3</span>
+              <h4>Chief Health &amp; Sanitation Officer</h4>
+              <p>Unresolved Level 2 tickets, hazardous waste, contractor non-compliance.</p>
+              <span class="sla-tag">SLA: 48 Hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: My Tracked Requests & Complaints -->
+    <section class="section section--alt" id="my-tickets">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">04 &bull; Citizen Tracker</span>
+            <h2>Your Pickup Requests &amp; Sanitation Tickets</h2>
+            <p>
+              Saved locally in your browser so you can track ticket IDs, copy details to send via WhatsApp/Email to your Ward Officer, or mark issues resolved.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="clear-resolved-btn">Clear Resolved</button>
+        </div>
+
+        <div id="tickets-list" class="tickets-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Project Swachh</h3>
+        <p>
+          A citizen-first civic utility for better waste collection, responsible waste disposal across all 6 streams, and direct communication with sanitation authorities.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#collection">Collection Schedule</a></li>
+          <li><a href="#disposal-guide">Disposal Guide</a></li>
+          <li><a href="#authorities">Authority Directory</a></li>
+          <li><a href="#my-tickets">Tracked Tickets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Direct Sanitation Help</h4>
+        <p>National Swachh Helpline: <a href="tel:1969">1969</a></p>
+        <p>Control Room: <a href="tel:1800113600">1800-11-3600</a></p>
+        <button type="button" class="btn btn-primary btn-sm" data-open-contact-menu>Open Contact Menu</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>Project Swachh &bull; Sample municipal directory included — customize city/ward numbers in <code>data.js</code>.</small>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Contact Button (Always Accessible) -->
+  <button
+    type="button"
+    class="floating-contact-btn"
+    data-open-contact-menu
+    aria-label="Open Direct Contact with Sanitation Authorities Menu"
+  >
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+    <span>Contact Sanitation</span>
+  </button>
+
+  <!-- Slide-Over Direct Contact Menu Drawer -->
+  <div class="drawer-backdrop" id="contact-drawer-backdrop" hidden></div>
+  <aside
+    class="contact-drawer"
+    id="contact-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <span class="section-tag">Direct Contact Menu</span>
+        <h2 id="contact-drawer-title">Reach Sanitation Authorities</h2>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-contact-drawer" aria-label="Close contact menu">
+        &times;
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-ward-box">
+        <label for="drawer-ward-select">Select Your Ward for Local Officers</label>
+        <select id="drawer-ward-select"></select>
+      </div>
+
+      <!-- Instant Emergency Helplines -->
+      <div class="drawer-section">
+        <h3>1. Instant Helplines</h3>
+        <div class="drawer-quick-links">
+          <a href="tel:1969" class="quick-contact-row">
+            <span>
+              <strong>Swachhata Helpline (1969)</strong>
+              <small>24&times;7 Toll-Free National Sanitation Helpline</small>
+            </span>
+            <span class="pill-action">Call</span>
+          </a>
+          <a href="tel:1800113600" class="quick-contact-row">
+            <span>
+              <strong>Municipal Control Room (1800-11-3600)</strong>
+              <small>Missed garbage vans, overflowing bins, street cleaning</small>
+            </span>
+            <span class="pill-action">Call</span>
+          </a>
+          <a href="mailto:sanitation.control@swachhcity.gov.in?subject=Sanitation%20Complaint" class="quick-contact-row">
+            <span>
+              <strong>Email Control Room</strong>
+              <small>sanitation.control@swachhcity.gov.in</small>
+            </span>
+            <span class="pill-action">Email</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Ward-Specific Direct Officers -->
+      <div class="drawer-section">
+        <h3>2. Your Selected Ward Officers</h3>
+        <div id="drawer-ward-officers" class="drawer-officers-list"></div>
+      </div>
+
+      <!-- Direct Message Composer (WhatsApp / Email / Copy) -->
+      <div class="drawer-section">
+        <h3>3. Send Direct Message to Ward Inspector</h3>
+        <form id="drawer-direct-msg-form" class="civic-form">
+          <div class="form-field">
+            <label for="dm-subject">Reason for Contact</label>
+            <select id="dm-subject">
+              <option value="Missed Door-to-Door Waste Collection">Missed Door-to-Door Waste Collection</option>
+              <option value="Overflowing Community Bin">Overflowing Community Bin</option>
+              <option value="Special E-Waste / Hazardous Pickup">Special E-Waste / Hazardous Pickup</option>
+              <option value="Open Dumping / Drain Blockage">Open Dumping / Drain Blockage</option>
+              <option value="General Sanitation Inquiry">General Sanitation Inquiry</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dm-location">Your Street / Landmark</label>
+            <input type="text" id="dm-location" required placeholder="e.g., Sector 14 Main Market Gate" />
+          </div>
+          <div class="form-field">
+            <label for="dm-message">Short Message</label>
+            <textarea id="dm-message" rows="3" required placeholder="Describe the issue clearly..."></textarea>
+          </div>
+          <div class="drawer-send-actions">
+            <button type="submit" data-channel="whatsapp" class="btn btn-primary">Send via WhatsApp</button>
+            <button type="submit" data-channel="email" class="btn btn-secondary">Send via Email</button>
+            <button type="button" id="dm-copy-btn" class="btn btn-ghost">Copy Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Disposal Detail Modal -->
+  <div class="modal-backdrop" id="disposal-modal-backdrop" hidden>
+    <div
+      class="modal"
+      id="disposal-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-item-title"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="category-pill" id="modal-item-category"></span>
+          <h2 id="modal-item-title"></h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-disposal-modal" aria-label="Close disposal details">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body" id="modal-item-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

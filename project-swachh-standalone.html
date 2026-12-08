@@ -1,0 +1,3875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Swachh — Smart Waste Collection, Disposal Guide &amp; Sanitation Contact Hub</title>
+  <meta
+    name="description"
+    content="Improve local waste collection, look up responsible disposal instructions for every waste category, and connect directly with sanitation authorities."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+/* ==========================================================================
+   Project Swachh — Design System & Layout Styles
+   ========================================================================== */
+
+:root {
+  --bg: #f6f9f7;
+  --bg-alt: #edf3ef;
+  --surface: #ffffff;
+  --surface-muted: #f2f6f3;
+  --text: #132219;
+  --text-muted: #4b5f52;
+  --border: #d7e3da;
+  --border-strong: #b8cbbd;
+
+  /* Civic Eco Palette */
+  --primary: #15803d;
+  --primary-dark: #14532d;
+  --primary-soft: #dcfce7;
+  --accent: #0f766e;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+
+  /* Waste Stream Category Colors */
+  --cat-wet: #15803d;
+  --cat-wet-bg: #dcfce7;
+  --cat-dry: #1d4ed8;
+  --cat-dry-bg: #dbeafe;
+  --cat-ewaste: #b45309;
+  --cat-ewaste-bg: #fef3c7;
+  --cat-hazardous: #b91c1c;
+  --cat-hazardous-bg: #fee2e2;
+  --cat-sanitary: #7e22ce;
+  --cat-sanitary-bg: #f3e8ff;
+  --cat-cd: #475569;
+  --cat-cd-bg: #e2e8f0;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 3px rgba(19, 34, 25, 0.06), 0 1px 2px rgba(19, 34, 25, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(19, 34, 25, 0.08), 0 4px 10px -4px rgba(19, 34, 25, 0.04);
+  --shadow-lg: 0 22px 45px -12px rgba(19, 34, 25, 0.18);
+  --max-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Utility Strip & Header
+   ========================================================================== */
+
+.utility-bar {
+  background: var(--primary-dark);
+  color: #ecfdf5;
+  font-size: 0.84rem;
+  padding: 8px 0;
+}
+
+.utility-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.utility-bar__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+}
+
+.utility-link {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+.utility-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 70px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand__mark svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand__text strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand__text small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s ease;
+}
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 8px;
+}
+.mobile-menu-btn span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+.mobile-nav-panel {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mobile-nav-link {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--surface-muted);
+}
+
+/* ==========================================================================
+   Buttons & Badges
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover {
+  background: var(--surface-muted);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #991b1b;
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--primary-dark);
+}
+.btn-light:hover {
+  background: #ecfdf5;
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.btn-ghost:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.84rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.badge--green {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero {
+  padding: 48px 0 42px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(21, 128, 61, 0.09), transparent 45%),
+    radial-gradient(circle at 92% 20%, rgba(15, 118, 110, 0.08), transparent 40%),
+    var(--bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin-bottom: 24px;
+}
+
+.hero-search {
+  display: flex;
+  gap: 10px;
+  background: var(--surface);
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 14px;
+}
+
+.hero-search__input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.hero-search__icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+}
+
+.hero-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 10px 12px 10px 40px;
+  font-size: 0.96rem;
+  background: transparent;
+  color: var(--text);
+}
+
+.quick-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hero-card__header h2 {
+  font-size: 1.15rem;
+}
+
+.status-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ward-selector-box {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.ward-selector-box label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.ward-selector-box select {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ward-next-pickup {
+  font-size: 0.83rem;
+  color: var(--primary-dark);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.hero-action-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.action-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+}
+.action-tile:hover {
+  border-color: var(--primary);
+  background: #f8fcf9;
+  transform: translateY(-1px);
+}
+
+.action-tile--urgent {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.action-tile__icon {
+  font-size: 1.35rem;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  flex-shrink: 0;
+}
+
+.action-tile strong {
+  display: block;
+  font-size: 0.93rem;
+}
+
+.action-tile small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Stats Strip & General Sections
+   ========================================================================== */
+
+.stats-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--primary-dark);
+}
+
+.stat-item span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section--alt {
+  background: var(--bg-alt);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  margin-bottom: 8px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  max-width: 66ch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   Collection Schedule & Forms
+   ========================================================================== */
+
+.ward-inline-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ward-inline-picker label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ward-inline-picker select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.collection-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.schedule-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.schedule-table th,
+.schedule-table td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.stream-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.collection-tips {
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.collection-tips h4 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.checklist input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+}
+
+/* Tabs & Forms */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--surface-muted);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn.is-active {
+  background: var(--surface);
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.civic-form {
+  display: grid;
+  gap: 14px;
+}
+
+.form-intro {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-field label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: 2px solid rgba(21, 128, 61, 0.25);
+  border-color: var(--primary);
+}
+
+/* ==========================================================================
+   Responsible Disposal Guide
+   ========================================================================== */
+
+.category-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.category-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.category-card.is-selected {
+  box-shadow: 0 0 0 2px var(--primary), var(--shadow-md);
+}
+
+.category-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.category-card__bin {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.category-card h3 {
+  font-size: 1.04rem;
+  margin-bottom: 6px;
+}
+
+.category-card p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.guide-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.guide-search-wrap input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-size: 0.95rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-pill.is-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.waste-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.waste-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.waste-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.waste-card h3 {
+  font-size: 1.02rem;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.waste-card p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.waste-card__bin-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--surface-muted);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.waste-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+/* ==========================================================================
+   Sanitation Authorities Directory
+   ========================================================================== */
+
+.helpline-banner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.helpline-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.helpline-card--primary {
+  background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.helpline-card--primary h3,
+.helpline-card--primary p {
+  color: #fff;
+}
+
+.helpline-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(21, 128, 61, 0.12);
+  color: var(--primary-dark);
+}
+.helpline-card--primary .helpline-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.helpline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.directory-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.directory-toolbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.directory-toolbar__field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.directory-toolbar__field select,
+.directory-toolbar__field input {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.authorities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.authority-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.authority-card__role {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.authority-card h3 {
+  font-size: 1.06rem;
+}
+
+.authority-card__meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: grid;
+  gap: 4px;
+}
+
+.authority-card__actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.escalation-box {
+  background: var(--surface);
+}
+
+.escalation-header {
+  margin-bottom: 18px;
+}
+
+.escalation-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.escalation-step {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-num {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.sla-tag {
+  margin-top: auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* ==========================================================================
+   Tracked Tickets List
+   ========================================================================== */
+
+.tickets-list {
+  display: grid;
+  gap: 14px;
+}
+
+.ticket-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ticket-card__id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.ticket-status {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+.ticket-status--open {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.ticket-status--resolved {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.ticket-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Footer & Floating Button
+   ========================================================================== */
+
+.site-footer {
+  background: #102016;
+  color: #d1dfd5;
+  padding: 46px 0 24px;
+}
+
+.site-footer h3,
+.site-footer h4 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.site-footer a {
+  color: #a7f3d0;
+  text-decoration: none;
+}
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 16px;
+  color: #9cb3a4;
+}
+
+.floating-contact-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--primary-dark);
+  color: #fff;
+  border: 2px solid #86efac;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.floating-contact-btn:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Slide-Over Contact Drawer & Modal
+   ========================================================================== */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 32, 22, 0.55);
+  z-index: 90;
+}
+
+.contact-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(470px, 100vw);
+  background: var(--surface);
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-body {
+  padding: 20px 22px 28px;
+  overflow-y: auto;
+  display: grid;
+  gap: 22px;
+}
+
+.drawer-ward-box {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.drawer-ward-box label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.drawer-ward-box select {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.drawer-section h3 {
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+}
+
+.drawer-quick-links,
+.drawer-officers-list {
+  display: grid;
+  gap: 9px;
+}
+
+.quick-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  background: var(--surface);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.quick-contact-row:hover {
+  border-color: var(--primary);
+  background: #f4fbf6;
+}
+
+.quick-contact-row strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.quick-contact-row small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.pill-action {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.drawer-officer-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+}
+
+.drawer-officer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drawer-send-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.icon-close-btn:hover {
+  background: var(--surface-muted);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 32, 22, 0.58);
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal {
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.modal-body {
+  display: grid;
+  gap: 14px;
+}
+
+.modal-block {
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.modal-block h4 {
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.modal-block ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #132219;
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 130;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .collection-layout,
+  .helpline-banner,
+  .authorities-grid,
+  .escalation-steps,
+  .category-cards,
+  .waste-items-grid,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .primary-nav,
+  .header-cta .btn-contact-trigger {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .hero-grid,
+  .collection-layout,
+  .helpline-banner,
+  .authorities-grid,
+  .escalation-steps,
+  .category-cards,
+  .waste-items-grid,
+  .directory-toolbar,
+  .form-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-search {
+    flex-direction: column;
+  }
+
+  .floating-contact-btn {
+    right: 14px;
+    bottom: 14px;
+    padding: 11px 14px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="utility-bar" role="region" aria-label="Sanitation helpline quick bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__status">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Swachh Civic Helpline: <strong>1969</strong> &bull; Municipal Sanitation Control Room: <strong>1800-11-3600</strong></span>
+      </div>
+      <div class="utility-bar__actions">
+        <button type="button" class="utility-link" data-open-contact-menu>
+          Open Direct Contact Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Project Swachh Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#15803D" />
+            <path d="M18 8C13.5 11.4 11 15.2 11 19.2C11 23.1 14.1 26.2 18 26.2C21.9 26.2 25 23.1 25 19.2C25 15.2 22.5 11.4 18 8Z" fill="#DCFCE7" />
+            <path d="M18 13.5V24.5M18 18.5L21.5 15.5M18 20.8L14.5 17.8" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Project Swachh</strong>
+          <small>Civic Waste &amp; Sanitation Portal</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#collection" class="nav-link">Waste Collection</a>
+        <a href="#disposal-guide" class="nav-link">Disposal Guide</a>
+        <a href="#authorities" class="nav-link">Sanitation Authorities</a>
+        <a href="#my-tickets" class="nav-link">My Requests <span class="badge-count" id="nav-ticket-count">0</span></a>
+      </nav>
+
+      <div class="header-cta">
+        <button type="button" class="btn btn-primary btn-contact-trigger" data-open-contact-menu>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Contact Authorities
+        </button>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <a href="#collection" class="mobile-nav-link">Waste Collection &amp; Pickups</a>
+      <a href="#disposal-guide" class="mobile-nav-link">Responsible Disposal Guide</a>
+      <a href="#authorities" class="mobile-nav-link">Sanitation Authorities Directory</a>
+      <a href="#my-tickets" class="mobile-nav-link">My Requests &amp; Tickets</a>
+      <button type="button" class="btn btn-primary btn-full" data-open-contact-menu>
+        Direct Contact Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Cleaner Streets &bull; Smarter Segregation &bull; Faster Action</span>
+          <h1>Responsible waste disposal &amp; direct sanitation support in one place.</h1>
+          <p class="hero-subtitle">
+            Check your ward’s collection schedule, look up exact disposal rules for every type of waste,
+            and reach your local sanitation officers directly by phone, WhatsApp, email, or tracked grievance ticket.
+          </p>
+
+          <!-- Instant "Which Bin?" Search Bar -->
+          <form class="hero-search" id="hero-search-form" role="search" aria-label="Search waste item disposal guide">
+            <label for="hero-waste-search" class="sr-only">Search any waste item (e.g. battery, plastic bottle, pizza box)</label>
+            <div class="hero-search__input-wrap">
+              <svg class="icon hero-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="hero-waste-search"
+                placeholder="Search any waste item (e.g., battery, food scraps, medicine, e-waste)..."
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Find Disposal Rule</button>
+          </form>
+
+          <div class="quick-chips" aria-label="Popular waste searches">
+            <span>Quick lookup:</span>
+            <button type="button" class="chip" data-quick-search="battery">Used Batteries</button>
+            <button type="button" class="chip" data-quick-search="medicine">Expired Medicine</button>
+            <button type="button" class="chip" data-quick-search="plastic">Plastic Packaging</button>
+            <button type="button" class="chip" data-quick-search="kitchen">Kitchen Scraps</button>
+            <button type="button" class="chip" data-quick-search="glass">Broken Glass</button>
+          </div>
+        </div>
+
+        <!-- Hero Action Card -->
+        <aside class="hero-card" aria-label="Quick civic actions">
+          <div class="hero-card__header">
+            <h2>Quick Civic Actions</h2>
+            <span class="status-pill">24&times;7 Control Room Active</span>
+          </div>
+
+          <div class="ward-selector-box">
+            <label for="active-ward-select">Your Active Ward / Zone</label>
+            <select id="active-ward-select"></select>
+            <p class="ward-next-pickup" id="ward-next-summary"></p>
+          </div>
+
+          <div class="hero-action-grid">
+            <button type="button" class="action-tile action-tile--urgent" data-open-contact-menu>
+              <span class="action-tile__icon" aria-hidden="true">&#128222;</span>
+              <span>
+                <strong>Direct Authority Contact</strong>
+                <small>Call, WhatsApp, or escalate to Ward Officer</small>
+              </span>
+            </button>
+
+            <a href="#report-issue" class="action-tile" data-prefill-issue="missed-pickup">
+              <span class="action-tile__icon" aria-hidden="true">&#128667;</span>
+              <span>
+                <strong>Report Missed Collection</strong>
+                <small>Log overflowing bin or skipped van</small>
+              </span>
+            </a>
+
+            <a href="#request-pickup" class="action-tile">
+              <span class="action-tile__icon" aria-hidden="true">&#128230;</span>
+              <span>
+                <strong>Schedule Bulk / E-Waste Pickup</strong>
+                <small>Request doorstep special van pickup</small>
+              </span>
+            </a>
+
+            <a href="#disposal-guide" class="action-tile">
+              <span class="action-tile__icon" aria-hidden="true">&#9851;&#65039;</span>
+              <span>
+                <strong>6-Category Disposal Guide</strong>
+                <small>Wet, Dry, E-Waste, Hazardous, Sanitary &amp; C&amp;D</small>
+              </span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Impact / Overview Strip -->
+    <section class="stats-strip" aria-label="Waste management pillars">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong>6 Waste Streams</strong>
+          <span>Clear bin color-coding &amp; step-by-step prep</span>
+        </div>
+        <div class="stat-item">
+          <strong>Ward-Wise Timings</strong>
+          <span>Door-to-door wet, dry &amp; e-waste schedules</span>
+        </div>
+        <div class="stat-item">
+          <strong>Direct Escalation</strong>
+          <span>Ward Supervisor &rarr; Inspector &rarr; Zonal Officer</span>
+        </div>
+        <div class="stat-item">
+          <strong>Tracked Requests</strong>
+          <span>Instant ticket ID &amp; shareable complaint summary</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Improve Waste Collection -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">01 &bull; Smart Collection</span>
+            <h2>Ward Collection Schedule &amp; Pickup Coordination</h2>
+            <p>
+              Keep your neighborhood clean by aligning household handovers with ward collection vans,
+              scheduling special pickups, and reporting missed routes right away.
+            </p>
+          </div>
+          <div class="ward-inline-picker">
+            <label for="schedule-ward-filter">Viewing Ward:</label>
+            <select id="schedule-ward-filter"></select>
+          </div>
+        </div>
+
+        <!-- Ward Van Status & Schedule Cards -->
+        <div class="collection-layout">
+          <div class="schedule-panel card">
+            <div class="card-header">
+              <div>
+                <h3 id="schedule-ward-title">Ward Schedule</h3>
+                <p id="schedule-ward-meta" class="muted"></p>
+              </div>
+              <span class="badge badge--green" id="van-status-badge">Active Route</span>
+            </div>
+
+            <div class="schedule-table-wrap">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Waste Stream</th>
+                    <th>Collection Days</th>
+                    <th>Time Window</th>
+                    <th>Vehicle / Drop-off</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="collection-tips">
+              <h4>Collection Readiness Checklist</h4>
+              <ul class="checklist" id="readiness-checklist">
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="separate-bins" />
+                    <span>Separate Wet (Green) and Dry (Blue) waste before morning bell</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="rinse-dry" />
+                    <span>Rinse &amp; dry milk packets, cans, and food containers before recycling</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="wrap-sanitary" />
+                    <span>Wrap sanitary/sharp waste securely and mark with a red dot/cross</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-checklist-item="hold-ewaste" />
+                    <span>Store batteries &amp; electronics separately for E-Waste collection</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pickup & Issue Reporting Tabs -->
+          <div class="forms-panel card" id="request-pickup">
+            <div class="tab-bar" role="tablist" aria-label="Collection actions">
+              <button
+                type="button"
+                class="tab-btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="pickup-form"
+                id="tab-pickup"
+              >
+                Request Special Pickup
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="report-issue"
+                id="tab-report"
+              >
+                Report Sanitation Issue
+              </button>
+            </div>
+
+            <!-- Form 1: Special / Bulk / E-Waste Pickup -->
+            <form id="pickup-form" class="civic-form" aria-labelledby="tab-pickup">
+              <p class="form-intro">
+                Need pickup for e-waste, garden trimmings, bulk furniture, or society compostable waste? Book a municipal collection slot.
+              </p>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="pickup-name">Your Name</label>
+                  <input type="text" id="pickup-name" required placeholder="e.g., Puneet Sharma" />
+                </div>
+                <div class="form-field">
+                  <label for="pickup-phone">Phone Number</label>
+                  <input type="tel" id="pickup-phone" required placeholder="e.g., 9876543210" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="pickup-ward">Ward / Zone</label>
+                  <select id="pickup-ward" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="pickup-type">Waste Category</label>
+                  <select id="pickup-type" required>
+                    <option value="E-Waste (Electronics &amp; Batteries)">E-Waste (Electronics &amp; Batteries)</option>
+                    <option value="Bulk Household Waste (Furniture / Mattresses)">Bulk Household Waste (Furniture / Mattresses)</option>
+                    <option value="Garden &amp; Green Waste">Garden &amp; Green Waste</option>
+                    <option value="Construction &amp; Demolition (Small Batch)">Construction &amp; Demolition (Small Batch)</option>
+                    <option value="Society Dry Recyclables">Society Dry Recyclables</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="pickup-date">Preferred Date</label>
+                  <input type="date" id="pickup-date" required />
+                </div>
+                <div class="form-field">
+                  <label for="pickup-slot">Preferred Slot</label>
+                  <select id="pickup-slot" required>
+                    <option value="Morning (7:30 AM - 11:00 AM)">Morning (7:30 AM - 11:00 AM)</option>
+                    <option value="Afternoon (12:00 PM - 3:30 PM)">Afternoon (12:00 PM - 3:30 PM)</option>
+                    <option value="Evening (4:00 PM - 6:30 PM)">Evening (4:00 PM - 6:30 PM)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="pickup-address">Pickup Address &amp; Landmark</label>
+                <textarea id="pickup-address" rows="2" required placeholder="House/Flat No., Street, Nearest Landmark"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Schedule Collection Request</button>
+            </form>
+
+            <!-- Form 2: Report Missed Collection / Overflowing Bin -->
+            <form id="report-issue" class="civic-form" aria-labelledby="tab-report" hidden>
+              <p class="form-intro">
+                Report missed door-to-door pickup, overflowing public bins, illegal dumping, or blocked drains. Generates a shareable ticket routed to your Ward Officer.
+              </p>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="issue-category">Issue Type</label>
+                  <select id="issue-category" required>
+                    <option value="Missed Door-to-Door Collection">Missed Door-to-Door Collection</option>
+                    <option value="Overflowing Public Dustbin">Overflowing Public Dustbin</option>
+                    <option value="Illegal Garbage Dumping">Illegal Garbage Dumping</option>
+                    <option value="Blocked Drain / Street Sweeping Needed">Blocked Drain / Street Sweeping Needed</option>
+                    <option value="Dead Animal / Biohazard Cleanup">Dead Animal / Biohazard Cleanup</option>
+                    <option value="Sanitation Van Misconduct / Refusal">Sanitation Van Misconduct / Refusal</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="issue-urgency">Urgency</label>
+                  <select id="issue-urgency" required>
+                    <option value="Standard (24 hrs)">Standard (24 hrs)</option>
+                    <option value="High (Same Day)">High (Same Day)</option>
+                    <option value="Urgent Biohazard (Within 4 hrs)">Urgent Biohazard (Within 4 hrs)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="issue-ward">Ward / Zone</label>
+                  <select id="issue-ward" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="issue-contact">Your Name &amp; Phone</label>
+                  <input type="text" id="issue-contact" required placeholder="e.g., Puneet - 9876543210" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="issue-location">Exact Location / Landmark</label>
+                <input type="text" id="issue-location" required placeholder="Street corner, market gate, pole number..." />
+              </div>
+              <div class="form-field">
+                <label for="issue-details">Details</label>
+                <textarea id="issue-details" rows="2" required placeholder="Describe what happened and since when..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-danger btn-full">Submit Report &amp; Get Authority Ticket</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Responsible Disposal Guide -->
+    <section class="section section--alt" id="disposal-guide">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">02 &bull; Responsible Disposal</span>
+            <h2>Complete Waste Segregation &amp; Disposal Guide</h2>
+            <p>
+              Every waste type has a safe pathway. Filter by stream or search for a specific item to see bin colors, preparation steps, and what to avoid.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 Core Waste Categories Overview -->
+        <div class="category-cards" id="category-overview-grid"></div>
+
+        <!-- Filter & Search Controls -->
+        <div class="guide-controls card">
+          <div class="guide-search-wrap">
+            <label for="guide-search-input" class="sr-only">Filter disposal items</label>
+            <input
+              type="search"
+              id="guide-search-input"
+              placeholder="Filter items by name, material, or keyword (e.g., oil, diaper, laptop, paint, glass)..."
+            />
+          </div>
+          <div class="filter-pills" id="category-filter-pills" role="group" aria-label="Filter by waste category"></div>
+        </div>
+
+        <!-- Search Results Grid -->
+        <div class="waste-items-grid" id="waste-items-grid" aria-live="polite"></div>
+        <div class="empty-state card" id="waste-empty-state" hidden>
+          <h3>No matching waste item found</h3>
+          <p>Try a broader keyword (like "plastic", "battery", "medical", or "food"), or contact your local sanitation helpdesk for special disposal advice.</p>
+          <button type="button" class="btn btn-secondary" data-open-contact-menu>Ask Sanitation Authority</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Direct Contact with Sanitation Authorities -->
+    <section class="section" id="authorities">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">03 &bull; Direct Access</span>
+            <h2>Sanitation Authorities Contact Directory</h2>
+            <p>
+              Reach municipal sanitation officials directly—no maze of menus. Filter by your ward, tap to call, message on WhatsApp, email, or escalate unresolved complaints.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-contact-menu>
+            Launch Quick Contact Menu
+          </button>
+        </div>
+
+        <!-- Emergency & Helpline Strip -->
+        <div class="helpline-banner">
+          <div class="helpline-card helpline-card--primary">
+            <span class="helpline-badge">National Helpline</span>
+            <h3>Swachhata Civic Helpline</h3>
+            <p>24&times;7 toll-free municipal cleanliness &amp; sanitation complaints</p>
+            <div class="helpline-actions">
+              <a href="tel:1969" class="btn btn-light">Call 1969</a>
+              <button type="button" class="btn btn-outline-light" data-copy-text="1969">Copy Number</button>
+            </div>
+          </div>
+
+          <div class="helpline-card">
+            <span class="helpline-badge">Control Room</span>
+            <h3>Municipal Sanitation Desk</h3>
+            <p>Missed collection vans, street sweeping, and dead-animal removal</p>
+            <div class="helpline-actions">
+              <a href="tel:1800113600" class="btn btn-primary">Call 1800-11-3600</a>
+              <a href="mailto:sanitation.control@swachhcity.gov.in?subject=Urgent%20Sanitation%20Assistance" class="btn btn-secondary">Email Desk</a>
+            </div>
+          </div>
+
+          <div class="helpline-card">
+            <span class="helpline-badge">Hazardous / Biohazard</span>
+            <h3>E-Waste &amp; Bio-Medical Desk</h3>
+            <p>Authorized pickup for batteries, chemicals, and medical sharps</p>
+            <div class="helpline-actions">
+              <a href="tel:+911123456799" class="btn btn-primary">Call +91 11-2345-6799</a>
+              <button type="button" class="btn btn-secondary" data-open-contact-menu>More Contacts</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Directory Search & Ward Filter -->
+        <div class="directory-toolbar card">
+          <div class="directory-toolbar__field">
+            <label for="authority-ward-filter">Filter by Ward / Jurisdiction</label>
+            <select id="authority-ward-filter"></select>
+          </div>
+          <div class="directory-toolbar__field">
+            <label for="authority-search-input">Search Officer, Role, or Department</label>
+            <input type="search" id="authority-search-input" placeholder="e.g., Sanitary Inspector, E-Waste, Zone North..." />
+          </div>
+        </div>
+
+        <!-- Officer Cards Grid -->
+        <div class="authorities-grid" id="authorities-grid"></div>
+
+        <!-- Escalation Matrix -->
+        <div class="escalation-box card">
+          <div class="escalation-header">
+            <h3>3-Tier Grievance Escalation Matrix</h3>
+            <p class="muted">If a sanitation issue is not resolved within the SLA window, escalate directly to the next tier.</p>
+          </div>
+          <div class="escalation-steps">
+            <div class="escalation-step">
+              <span class="step-num">Level 1</span>
+              <h4>Ward Sanitary Supervisor</h4>
+              <p>Missed doorstep pickup, daily street sweeping, local bin overflow.</p>
+              <span class="sla-tag">SLA: 12 Hours</span>
+            </div>
+            <div class="escalation-step">
+              <span class="step-num">Level 2</span>
+              <h4>Zonal Sanitary Inspector</h4>
+              <p>Repeated missed routes, illegal dumping hotspots, drain desilting.</p>
+              <span class="sla-tag">SLA: 24 Hours</span>
+            </div>
+            <div class="escalation-step">
+              <span class="step-num">Level 3</span>
+              <h4>Chief Health &amp; Sanitation Officer</h4>
+              <p>Unresolved Level 2 tickets, hazardous waste, contractor non-compliance.</p>
+              <span class="sla-tag">SLA: 48 Hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: My Tracked Requests & Complaints -->
+    <section class="section section--alt" id="my-tickets">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">04 &bull; Citizen Tracker</span>
+            <h2>Your Pickup Requests &amp; Sanitation Tickets</h2>
+            <p>
+              Saved locally in your browser so you can track ticket IDs, copy details to send via WhatsApp/Email to your Ward Officer, or mark issues resolved.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="clear-resolved-btn">Clear Resolved</button>
+        </div>
+
+        <div id="tickets-list" class="tickets-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Project Swachh</h3>
+        <p>
+          A citizen-first civic utility for better waste collection, responsible waste disposal across all 6 streams, and direct communication with sanitation authorities.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#collection">Collection Schedule</a></li>
+          <li><a href="#disposal-guide">Disposal Guide</a></li>
+          <li><a href="#authorities">Authority Directory</a></li>
+          <li><a href="#my-tickets">Tracked Tickets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Direct Sanitation Help</h4>
+        <p>National Swachh Helpline: <a href="tel:1969">1969</a></p>
+        <p>Control Room: <a href="tel:1800113600">1800-11-3600</a></p>
+        <button type="button" class="btn btn-primary btn-sm" data-open-contact-menu>Open Contact Menu</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>Project Swachh &bull; Sample municipal directory included — customize city/ward numbers in <code>data.js</code>.</small>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Contact Button (Always Accessible) -->
+  <button
+    type="button"
+    class="floating-contact-btn"
+    data-open-contact-menu
+    aria-label="Open Direct Contact with Sanitation Authorities Menu"
+  >
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+    <span>Contact Sanitation</span>
+  </button>
+
+  <!-- Slide-Over Direct Contact Menu Drawer -->
+  <div class="drawer-backdrop" id="contact-drawer-backdrop" hidden></div>
+  <aside
+    class="contact-drawer"
+    id="contact-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <span class="section-tag">Direct Contact Menu</span>
+        <h2 id="contact-drawer-title">Reach Sanitation Authorities</h2>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-contact-drawer" aria-label="Close contact menu">
+        &times;
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-ward-box">
+        <label for="drawer-ward-select">Select Your Ward for Local Officers</label>
+        <select id="drawer-ward-select"></select>
+      </div>
+
+      <!-- Instant Emergency Helplines -->
+      <div class="drawer-section">
+        <h3>1. Instant Helplines</h3>
+        <div class="drawer-quick-links">
+          <a href="tel:1969" class="quick-contact-row">
+            <span>
+              <strong>Swachhata Helpline (1969)</strong>
+              <small>24&times;7 Toll-Free National Sanitation Helpline</small>
+            </span>
+            <span class="pill-action">Call</span>
+          </a>
+          <a href="tel:1800113600" class="quick-contact-row">
+            <span>
+              <strong>Municipal Control Room (1800-11-3600)</strong>
+              <small>Missed garbage vans, overflowing bins, street cleaning</small>
+            </span>
+            <span class="pill-action">Call</span>
+          </a>
+          <a href="mailto:sanitation.control@swachhcity.gov.in?subject=Sanitation%20Complaint" class="quick-contact-row">
+            <span>
+              <strong>Email Control Room</strong>
+              <small>sanitation.control@swachhcity.gov.in</small>
+            </span>
+            <span class="pill-action">Email</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Ward-Specific Direct Officers -->
+      <div class="drawer-section">
+        <h3>2. Your Selected Ward Officers</h3>
+        <div id="drawer-ward-officers" class="drawer-officers-list"></div>
+      </div>
+
+      <!-- Direct Message Composer (WhatsApp / Email / Copy) -->
+      <div class="drawer-section">
+        <h3>3. Send Direct Message to Ward Inspector</h3>
+        <form id="drawer-direct-msg-form" class="civic-form">
+          <div class="form-field">
+            <label for="dm-subject">Reason for Contact</label>
+            <select id="dm-subject">
+              <option value="Missed Door-to-Door Waste Collection">Missed Door-to-Door Waste Collection</option>
+              <option value="Overflowing Community Bin">Overflowing Community Bin</option>
+              <option value="Special E-Waste / Hazardous Pickup">Special E-Waste / Hazardous Pickup</option>
+              <option value="Open Dumping / Drain Blockage">Open Dumping / Drain Blockage</option>
+              <option value="General Sanitation Inquiry">General Sanitation Inquiry</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dm-location">Your Street / Landmark</label>
+            <input type="text" id="dm-location" required placeholder="e.g., Sector 14 Main Market Gate" />
+          </div>
+          <div class="form-field">
+            <label for="dm-message">Short Message</label>
+            <textarea id="dm-message" rows="3" required placeholder="Describe the issue clearly..."></textarea>
+          </div>
+          <div class="drawer-send-actions">
+            <button type="submit" data-channel="whatsapp" class="btn btn-primary">Send via WhatsApp</button>
+            <button type="submit" data-channel="email" class="btn btn-secondary">Send via Email</button>
+            <button type="button" id="dm-copy-btn" class="btn btn-ghost">Copy Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Disposal Detail Modal -->
+  <div class="modal-backdrop" id="disposal-modal-backdrop" hidden>
+    <div
+      class="modal"
+      id="disposal-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-item-title"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="category-pill" id="modal-item-category"></span>
+          <h2 id="modal-item-title"></h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-disposal-modal" aria-label="Close disposal details">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body" id="modal-item-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/* ==========================================================================
+   Project Swachh — Centralized Civic Data
+   Customize wards, schedules, and local authority numbers here.
+   ========================================================================== */
+
+window.SWACHH_DATA = {
+  wasteCategories: [
+    {
+      id: "wet",
+      name: "Wet & Organic Waste",
+      binLabel: "Green Bin",
+      color: "#15803d",
+      bgColor: "#dcfce7",
+      summary: "Biodegradable kitchen scraps, cooked food, peels, tea leaves, and garden trimmings for composting or bio-CNG."
+    },
+    {
+      id: "dry",
+      name: "Dry & Recyclable Waste",
+      binLabel: "Blue Bin",
+      color: "#1d4ed8",
+      bgColor: "#dbeafe",
+      summary: "Clean, dry paper, cardboard, plastics, metal tins, glass bottles, and Tetra Paks routed to Material Recovery Facilities."
+    },
+    {
+      id: "ewaste",
+      name: "E-Waste & Batteries",
+      binLabel: "Yellow / Amber Drop-off",
+      color: "#b45309",
+      bgColor: "#fef3c7",
+      summary: "Phones, chargers, cables, laptops, LED bulbs, and batteries that contain heavy metals and recoverable minerals."
+    },
+    {
+      id: "hazardous",
+      name: "Domestic Hazardous",
+      binLabel: "Red / Black Hazard Bin",
+      color: "#b91c1c",
+      bgColor: "#fee2e2",
+      summary: "Expired medicines, paints, pesticides, cleaning acids, tube lights, and aerosols requiring isolated safe treatment."
+    },
+    {
+      id: "sanitary",
+      name: "Sanitary & Bio-Medical",
+      binLabel: "Wrapped + Red Dot",
+      color: "#7e22ce",
+      bgColor: "#f3e8ff",
+      summary: "Diapers, sanitary pads, bandages, syringes, and masks—must be securely wrapped to protect sanitation workers."
+    },
+    {
+      id: "cd",
+      name: "Construction & Bulk",
+      binLabel: "Scheduled Bulk Van",
+      color: "#475569",
+      bgColor: "#e2e8f0",
+      summary: "Rubble, tiles, cement bags, broken furniture, and mattresses—never mix with daily household bins."
+    }
+  ],
+
+  wasteItems: [
+    {
+      id: "kitchen-scraps",
+      name: "Vegetable Peels & Kitchen Scraps",
+      categoryId: "wet",
+      keywords: ["food", "kitchen", "peels", "fruit", "vegetables", "leftovers", "organic", "tea"],
+      binInstruction: "Green Bin (Daily Door-to-Door Wet Van)",
+      shortTip: "Drain excess liquid before placing in the green bin; never tie inside plastic carry bags.",
+      steps: [
+        "Drain water, curry, or excess oil so waste does not turn septic or leak.",
+        "Collect in an open or lined compostable bin (newspaper lining works well).",
+        "Hand over loose to the morning wet-waste compartment or add to a home compost tumbler."
+      ],
+      avoid: [
+        "Do not wrap wet waste in single-use plastic bags.",
+        "Do not mix tea bags with metal staples or foil wrappers."
+      ],
+      impact: "Composting 1 ton of wet waste prevents methane emissions in landfills and yields nutrient-rich soil."
+    },
+    {
+      id: "used-cooking-oil",
+      name: "Used Cooking Oil",
+      categoryId: "wet",
+      keywords: ["oil", "grease", "fat", "frying", "kitchen"],
+      binInstruction: "Sealed Bottle -> Biofuel / Wet Drop-off",
+      shortTip: "Never pour cooking oil down the kitchen sink; it solidifies and blocks municipal sewer lines.",
+      steps: [
+        "Let used cooking oil cool completely after frying.",
+        "Pour into a sealed plastic or glass bottle using a funnel.",
+        "Hand over at authorized biodiesel collection drives or soak tiny amounts in newspaper for wet compost."
+      ],
+      avoid: [
+        "Never pour hot or cold oil into sinks, drains, or storm gutters."
+      ],
+      impact: "Keeps municipal drains clog-free and converts waste oil into clean biodiesel."
+    },
+    {
+      id: "garden-waste",
+      name: "Dry Leaves, Twigs & Garden Trimmings",
+      categoryId: "wet",
+      keywords: ["leaves", "garden", "branches", "grass", "plants", "flowers", "puja"],
+      binInstruction: "Green Bin / Society Compost Pit",
+      shortTip: "Ideal for mulching or leaf composting; book a bulk green van for heavy tree branches.",
+      steps: [
+        "Keep dry leaves and floral waste free of plastic ribbons or wire.",
+        "Place small quantities in your society compost pit or green bin.",
+        "For large pruning piles, schedule a Garden Waste pickup via Section 01."
+      ],
+      avoid: [
+        "Never burn dry leaves—burning releases toxic PM2.5 smoke and violates civic norms."
+      ],
+      impact: "Turns seasonal leaf litter into organic mulch instead of hazardous urban air pollution."
+    },
+    {
+      id: "plastic-bottles",
+      name: "Plastic Bottles, Containers & Milk Pouches",
+      categoryId: "dry",
+      keywords: ["plastic", "pet", "bottle", "milk", "pouch", "packaging", "wrapper", "container"],
+      binInstruction: "Blue Bin (Dry Recyclables)",
+      shortTip: "Rinse, dry, and crush bottles to save space and keep dry recyclables clean.",
+      steps: [
+        "Empty contents completely and rinse quickly with used dishwater.",
+        "Shake dry so food residue does not contaminate paper in the dry bin.",
+        "Crush bottles flat and keep caps screwed on so small caps are recycled too."
+      ],
+      avoid: [
+        "Do not put greasy, food-soaked wrappers without rinsing.",
+        "Do not burn plastic waste."
+      ],
+      impact: "Clean PET and HDPE plastics retain full recycling value for fibers and new packaging."
+    },
+    {
+      id: "cardboard-paper",
+      name: "Cardboard Boxes, Newspapers & Office Paper",
+      categoryId: "dry",
+      keywords: ["paper", "cardboard", "amazon", "box", "newspaper", "carton", "magazine"],
+      binInstruction: "Blue Bin / Local Scrap Recycler",
+      shortTip: "Flatten boxes and keep paper dry; greasy pizza-box bottoms go to wet waste.",
+      steps: [
+        "Remove plastic shipping tape or bubble wrap from delivery cartons.",
+        "Flatten cardboard boxes neatly to save space in collection vans.",
+        "Tear off grease-stained pizza box sections (wet bin) and recycle only clean dry lids."
+      ],
+      avoid: [
+        "Do not mix wet or oil-soaked paper into clean paper stacks."
+      ],
+      impact: "Recycling 1 ton of clean paper saves roughly 17 trees and 26,000 liters of water."
+    },
+    {
+      id: "tetra-pak",
+      name: "Tetra Paks & Beverage Cartons",
+      categoryId: "dry",
+      keywords: ["tetra", "juice", "milk carton", "beverage", "box"],
+      binInstruction: "Blue Bin (Dry Recyclables)",
+      shortTip: "Rinse, flatten, and tuck the flaps in—Tetra Paks are 100% recyclable.",
+      steps: [
+        "Lift the side flaps, rinse inside with a splash of water, and drain.",
+        "Flatten the carton and push the straw inside if it is paper, or bin plastic straws in dry waste."
+      ],
+      avoid: [
+        "Do not throw unwashed cartons that attract pests and spoil dry paper loads."
+      ],
+      impact: "Recovered cartons are pressed into eco-friendly roofing sheets and recycled paperboard."
+    },
+    {
+      id: "glass-bottles",
+      name: "Intact Glass Bottles & Jars",
+      categoryId: "dry",
+      keywords: ["glass", "jar", "bottle", "sauce", "pickle"],
+      binInstruction: "Blue Bin (Wrapped Separately if Fragile)",
+      shortTip: "Rinse jars, remove metal lids (also recyclable), and place safely with dry waste.",
+      steps: [
+        "Wash out food or sauce residue and let the jar dry.",
+        "Separate metal lids and place both jar and lid in the blue dry bin."
+      ],
+      avoid: [
+        "Do not mix broken glass shards loose into general dry bags (see Broken Glass entry)."
+      ],
+      impact: "Glass can be recycled endlessly without losing purity or strength."
+    },
+    {
+      id: "broken-glass",
+      name: "Broken Glass, Mirrors & Ceramic Crockery",
+      categoryId: "hazardous",
+      keywords: ["broken glass", "mirror", "plate", "cup", "ceramic", "shards", "sharp"],
+      binInstruction: "Thick Cardboard Box — Marked 'SHARP GLASS'",
+      shortTip: "Protect sanitation workers from severe cuts by boxing and labeling sharp shards.",
+      steps: [
+        "Sweep up shards using damp paper towels—never pick up splinters bare-handed.",
+        "Place shards inside a rigid cardboard box or multi-layered newspaper bundle and tape shut.",
+        "Write 'BROKEN GLASS / SHARP' boldly and hand separately to the collection crew."
+      ],
+      avoid: [
+        "Never drop loose broken glass into plastic bags or standard wet/dry bins."
+      ],
+      impact: "Prevents serious hand injuries among waste collectors and sorting staff."
+    },
+    {
+      id: "metal-cans",
+      name: "Aluminum Cans, Tin Containers & Foil",
+      categoryId: "dry",
+      keywords: ["metal", "aluminum", "can", "tin", "foil", "soda", "steel"],
+      binInstruction: "Blue Bin (Dry Recyclables)",
+      shortTip: "Rinse tins and roll clean aluminum foil into a golf-ball size so sorters can catch it.",
+      steps: [
+        "Rinse food tins carefully (watch out for sharp lid edges).",
+        "Wipe clean aluminum foil and roll into a ball at least 5 cm wide."
+      ],
+      avoid: [
+        "Do not put pressurized aerosol spray cans into regular metal recycling (treat as hazardous)."
+      ],
+      impact: "Recycling aluminum uses 95% less energy than producing new aluminum from ore."
+    },
+    {
+      id: "old-clothes",
+      name: "Old Clothes, Shoes & Household Textiles",
+      categoryId: "dry",
+      keywords: ["clothes", "fabric", "textile", "shoes", "bag", "linen", "bedsheet"],
+      binInstruction: "Dry Donation / Textile Recovery Drop-off",
+      shortTip: "Clean wearable clothes should be donated; torn cotton can go to textile recyclers.",
+      steps: [
+        "Wash and dry clothes before bagging them cleanly.",
+        "Donate wearable items to NGOs or RRR (Reduce-Reuse-Recycle) centers.",
+        "Hand over unwearable clean rags in labeled bags during dry waste drives."
+      ],
+      avoid: [
+        "Do not dump damp, mildewed textiles in wet garbage."
+      ],
+      impact: "Extends garment life and keeps synthetic fibers out of landfills."
+    },
+    {
+      id: "batteries",
+      name: "AA/AAA, Lithium & Power-Bank Batteries",
+      categoryId: "ewaste",
+      keywords: ["battery", "batteries", "lithium", "power bank", "cell", "aa", "aaa"],
+      binInstruction: "Authorized E-Waste Drop-off / Special Pickup",
+      shortTip: "Tape battery terminals to prevent fire sparks; never throw lithium cells in household bins.",
+      steps: [
+        "Stick clear tape over positive/negative metal terminals of lithium or 9V batteries.",
+        "Store in a cool, dry non-metal box away from heat.",
+        "Drop off at municipal E-Waste kiosks or schedule an E-Waste pickup in Section 01."
+      ],
+      avoid: [
+        "Never crush, puncture, or toss lithium batteries into compacting garbage trucks—they cause truck fires."
+      ],
+      impact: "Prevents toxic cadmium/lead/lithium leaching and garbage-compactor fires."
+    },
+    {
+      id: "phones-laptops",
+      name: "Phones, Laptops, Chargers & Cables",
+      categoryId: "ewaste",
+      keywords: ["phone", "mobile", "laptop", "charger", "cable", "wire", "earphones", "electronics", "ewaste"],
+      binInstruction: "E-Waste Collection Van / Authorized Recycler",
+      shortTip: "Wipe personal data before handing over to certified e-waste recyclers.",
+      steps: [
+        "Back up and factory-reset phones, tablets, or laptops to erase personal data.",
+        "Keep devices, chargers, and adapters together in a dry box.",
+        "Book the monthly E-Waste van or call the E-Waste Desk in the Contact Menu."
+      ],
+      avoid: [
+        "Never sell electronics to informal acid-burning scrap dealers."
+      ],
+      impact: "Safely recovers gold, copper, and rare earths while blocking toxic heavy-metal fumes."
+    },
+    {
+      id: "bulbs-tubelights",
+      name: "CFLs, Tube Lights & LED Bulbs",
+      categoryId: "hazardous",
+      keywords: ["bulb", "cfl", "tube light", "fluorescent", "led", "lamp"],
+      binInstruction: "Intact Cardboard Sleeve -> E-Waste / Hazard Desk",
+      shortTip: "CFLs and tube lights contain mercury vapor—never break them intentionally.",
+      steps: [
+        "Slide old tube lights or CFLs back into the cardboard sleeve of the replacement bulb.",
+        "Hand over intact to authorized municipal E-Waste/Hazardous drop-off points."
+      ],
+      avoid: [
+        "Never snap tube lights to fit inside a household dustbin."
+      ],
+      impact: "Keeps neurotoxic mercury out of air, groundwater, and worker lungs."
+    },
+    {
+      id: "expired-medicines",
+      name: "Expired Medicines, Syrups & Blister Strips",
+      categoryId: "hazardous",
+      keywords: ["medicine", "tablet", "pill", "syrup", "pharmacy", "expired", "drug"],
+      binInstruction: "Pharmacy Take-Back / Domestic Hazardous Bin",
+      shortTip: "Never flush antibiotics or medicines down the toilet—they pollute water supplies.",
+      steps: [
+        "Check if local pharmacies or municipal health centers have a medicine take-back box.",
+        "If unavailable, keep tablets in blister strips, seal inside a labeled 'EXPIRED MEDICINE' packet, and hand to the hazardous waste compartment."
+      ],
+      avoid: [
+        "Never flush pills or syrups down toilets or sinks.",
+        "Do not discard loose pills where children or stray animals can ingest them."
+      ],
+      impact: "Prevents antimicrobial resistance and pharmaceutical contamination in rivers."
+    },
+    {
+      id: "paints-chemicals",
+      name: "Paint Tins, Thinners, Acids & Pesticides",
+      categoryId: "hazardous",
+      keywords: ["paint", "thinner", "acid", "harpic", "bleach", "pesticide", "insecticide", "spray", "chemical"],
+      binInstruction: "Domestic Hazardous Collection / Special Pickup",
+      shortTip: "Keep original labels intact and lids tightly sealed; never mix different chemicals.",
+      steps: [
+        "Seal remaining liquid tightly in its original container with the label readable.",
+        "Let tiny latex paint residues dry solid with kitty litter or sand before disposal if permitted locally.",
+        "Call the Hazardous Waste Desk via the Contact Menu for bulk chemical tins."
+      ],
+      avoid: [
+        "Never pour solvents, pesticides, or toilet acids into storm drains or soil."
+      ],
+      impact: "Protects sewage treatment plants and urban groundwater tables from chemical toxicity."
+    },
+    {
+      id: "sanitary-diapers",
+      name: "Sanitary Pads, Diapers & Contaminated Bandages",
+      categoryId: "sanitary",
+      keywords: ["diaper", "sanitary", "pad", "napkin", "cotton", "bandage", "mask", "period"],
+      binInstruction: "Wrapped in Newspaper + Red Mark (Separate Sanitary Slot)",
+      shortTip: "Always wrap securely in paper and mark with a visible red dot or cross.",
+      steps: [
+        "Fold pad or diaper tightly and wrap completely in newspaper or a biodegradable paper pouch.",
+        "Mark the outer wrap clearly with a red dot/cross so collectors never open it bare-handed.",
+        "Drop into the dedicated sanitary compartment of the collection van."
+      ],
+      avoid: [
+        "Never flush sanitary pads or diapers down toilets.",
+        "Never mix unwrapped sanitary waste with wet kitchen scraps or dry recyclables."
+      ],
+      impact: "Upholds dignity and health safety for sanitation workers and prevents sewer blockages."
+    },
+    {
+      id: "medical-sharps",
+      name: "Home Syringes, Insulin Needles & Lancets",
+      categoryId: "sanitary",
+      keywords: ["syringe", "needle", "insulin", "lancet", "injection", "sharp", "medical"],
+      binInstruction: "Puncture-Proof Container -> Health Center / Biohazard Desk",
+      shortTip: "Use a thick hard-plastic bottle or sharps box—never put loose needles in bags.",
+      steps: [
+        "Place used needles/lancets immediately into a thick, puncture-proof plastic bottle (like a detergent bottle) and screw the cap tight.",
+        "Label clearly: 'BIO-MEDICAL SHARPS — DO NOT OPEN'.",
+        "Drop off at a nearby clinic bio-medical bin or contact the Bio-Medical Desk."
+      ],
+      avoid: [
+        "Never recap needles forcefully or drop loose sharps in household garbage."
+      ],
+      impact: "Eliminates needle-stick injuries and blood-borne infection risk for waste workers."
+    },
+    {
+      id: "mercury-thermometer",
+      name: "Broken Mercury Thermometer",
+      categoryId: "hazardous",
+      keywords: ["thermometer", "mercury", "broken", "silver"],
+      binInstruction: "Sealed Glass Jar -> Hazardous Desk (Urgent)",
+      shortTip: "Do NOT vacuum mercury—it vaporizes into toxic fumes. Collect carefully on stiff paper.",
+      steps: [
+        "Ventilate the room immediately and keep children/pets out.",
+        "Use stiff index cards to gently scoop silver mercury beads onto a paper towel and place inside a wide-mouth sealed jar with damp tissue.",
+        "Call the Municipal Hazardous Desk directly from the Contact Menu for safe pickup."
+      ],
+      avoid: [
+        "Never use a vacuum cleaner or broom on spilled mercury."
+      ],
+      impact: "Prevents acute indoor mercury vapor inhalation and environmental poisoning."
+    },
+    {
+      id: "construction-debris",
+      name: "Construction Rubble, Tiles, Bricks & Cement",
+      categoryId: "cd",
+      keywords: ["construction", "rubble", "brick", "tile", "cement", "renovation", "debris", "malba"],
+      binInstruction: "Authorized C&D Debris Van / Designated Malba Site",
+      shortTip: "Bag rubble cleanly and schedule a C&D pickup—never dump malba on roadsides or drains.",
+      steps: [
+        "Pack tiles, plaster, and broken bricks in sturdy woven sacks.",
+        "Book a Construction & Demolition pickup in Section 01 or contact your Ward Inspector for designated C&D drop-off sites."
+      ],
+      avoid: [
+        "Never put heavy rubble inside municipal street dustbins or storm drains."
+      ],
+      impact: "C&D debris is crushed into recycled aggregates and paver blocks for roads."
+    },
+    {
+      id: "bulk-furniture",
+      name: "Broken Furniture, Mattresses & Large Appliances",
+      categoryId: "cd",
+      keywords: ["furniture", "mattress", "sofa", "chair", "table", "fridge", "washing machine", "bulk"],
+      binInstruction: "Scheduled Bulk / E-Waste Pickup Van",
+      shortTip: "Request a scheduled doorstep slot instead of leaving bulky items beside community bins.",
+      steps: [
+        "Check if usable furniture can be donated locally.",
+        "For broken bulk items, submit a Bulk Pickup Request in Section 01 with dimensions and landmark."
+      ],
+      avoid: [
+        "Never abandon mattresses or sofas on footpaths or empty plots."
+      ],
+      impact: "Keeps footpaths clear and allows wood, foam, and metal springs to be dismantled responsibly."
+    },
+    {
+      id: "styrofoam",
+      name: "Thermocol (Styrofoam) Packaging",
+      categoryId: "dry",
+      keywords: ["thermocol", "styrofoam", "foam", "packaging", "cushion"],
+      binInstruction: "Clean Dry Waste / Authorized EPS Recycler",
+      shortTip: "Break large clean pieces neatly and bag securely so lightweight foam does not blow away.",
+      steps: [
+        "Keep clean white packaging thermocol free of tape and food grease.",
+        "Tie securely in a dry bag so wind does not scatter foam beads during collection."
+      ],
+      avoid: [
+        "Never burn thermocol—it releases dense toxic styrene smoke."
+      ],
+      impact: "Prevents microplastic litter in drains and waterways."
+    }
+  ],
+
+  wards: [
+    {
+      id: "ward-1",
+      name: "Ward 01 — Central Market & Civil Lines",
+      zone: "Central Zone",
+      vanCode: "SWC-VAN-101",
+      vanStatus: "On Morning Route (7:00 AM - 11:30 AM)",
+      nextPickupSummary: "Daily Wet & Dry Van arrives 7:30 AM - 9:15 AM • E-Waste Van: Every Saturday",
+      schedules: [
+        { stream: "Wet Waste (Green Bin)", color: "#15803d", days: "Daily (Mon - Sun)", window: "7:30 AM - 9:15 AM", vehicle: "Door-to-Door Tipping Van (SWC-101)" },
+        { stream: "Dry Recyclables (Blue Bin)", color: "#1d4ed8", days: "Daily (Mon - Sun)", window: "7:30 AM - 9:15 AM", vehicle: "Dual-Compartment Van (SWC-101)" },
+        { stream: "Sanitary & Wrapped Bio", color: "#7e22ce", days: "Daily (Mon - Sun)", window: "7:30 AM - 9:15 AM", vehicle: "Rear Sealed Box (SWC-101)" },
+        { stream: "E-Waste & Batteries", color: "#b45309", days: "Saturdays", window: "10:00 AM - 2:00 PM", vehicle: "Mobile E-Waste Kiosk / On-Demand" },
+        { stream: "Garden & Bulk / C&D", color: "#475569", days: "Wed & Sat (On Request)", window: "11:30 AM - 4:00 PM", vehicle: "Ward Bulk Tractor / Malba Van" }
+      ]
+    },
+    {
+      id: "ward-2",
+      name: "Ward 04 — Green Park & Sector 14",
+      zone: "North Zone",
+      vanCode: "SWC-VAN-204",
+      vanStatus: "On Morning Route (7:15 AM - 11:45 AM)",
+      nextPickupSummary: "Daily Wet & Dry Van arrives 8:00 AM - 9:45 AM • E-Waste Van: 1st & 3rd Sunday",
+      schedules: [
+        { stream: "Wet Waste (Green Bin)", color: "#15803d", days: "Daily (Mon - Sun)", window: "8:00 AM - 9:45 AM", vehicle: "Door-to-Door EV Cart (SWC-204)" },
+        { stream: "Dry Recyclables (Blue Bin)", color: "#1d4ed8", days: "Daily (Mon - Sun)", window: "8:00 AM - 9:45 AM", vehicle: "Dual-Compartment EV (SWC-204)" },
+        { stream: "Sanitary & Wrapped Bio", color: "#7e22ce", days: "Daily (Mon - Sun)", window: "8:00 AM - 9:45 AM", vehicle: "Sealed Sanitary Box (SWC-204)" },
+        { stream: "E-Waste & Batteries", color: "#b45309", days: "1st & 3rd Sunday", window: "9:30 AM - 1:30 PM", vehicle: "Sector 14 Community Center Booth" },
+        { stream: "Garden & Bulk / C&D", color: "#475569", days: "Tue & Fri (On Request)", window: "12:00 PM - 4:30 PM", vehicle: "North Zone Bulk Loader" }
+      ]
+    },
+    {
+      id: "ward-3",
+      name: "Ward 07 — Lakeview & Old Town",
+      zone: "West Zone",
+      vanCode: "SWC-VAN-307",
+      vanStatus: "Evening Commercial Shift Scheduled (5:30 PM)",
+      nextPickupSummary: "Morning Residential: 7:00 AM - 8:45 AM • Evening Market Sweep: 5:30 PM",
+      schedules: [
+        { stream: "Wet Waste (Green Bin)", color: "#15803d", days: "Daily + Evening Market", window: "7:00 AM - 8:45 AM", vehicle: "Auto-Tipper (SWC-307)" },
+        { stream: "Dry Recyclables (Blue Bin)", color: "#1d4ed8", days: "Daily (Mon - Sun)", window: "7:00 AM - 8:45 AM", vehicle: "Auto-Tipper (SWC-307)" },
+        { stream: "Sanitary & Wrapped Bio", color: "#7e22ce", days: "Daily (Mon - Sun)", window: "7:00 AM - 8:45 AM", vehicle: "Rear Hazard Box (SWC-307)" },
+        { stream: "E-Waste & Batteries", color: "#b45309", days: "Every 2nd Saturday", window: "10:00 AM - 3:00 PM", vehicle: "West Zone MRF Drop-off Van" },
+        { stream: "Garden & Bulk / C&D", color: "#475569", days: "Thursdays (On Request)", window: "11:00 AM - 3:30 PM", vehicle: "West Zone Bulk Truck" }
+      ]
+    },
+    {
+      id: "ward-4",
+      name: "Ward 12 — Tech Park & South Enclave",
+      zone: "South Zone",
+      vanCode: "SWC-VAN-412",
+      vanStatus: "On Morning Route (8:15 AM - 12:00 PM)",
+      nextPickupSummary: "Daily Wet & Dry Van arrives 8:15 AM - 10:15 AM • Dedicated E-Waste Pickup Fridays",
+      schedules: [
+        { stream: "Wet Waste (Green Bin)", color: "#15803d", days: "Daily (Mon - Sun)", window: "8:15 AM - 10:15 AM", vehicle: "CNG Compactor Mini (SWC-412)" },
+        { stream: "Dry Recyclables (Blue Bin)", color: "#1d4ed8", days: "Daily (Mon - Sun)", window: "8:15 AM - 10:15 AM", vehicle: "CNG Compactor Mini (SWC-412)" },
+        { stream: "Sanitary & Wrapped Bio", color: "#7e22ce", days: "Daily (Mon - Sun)", window: "8:15 AM - 10:15 AM", vehicle: "Sealed Sanitary Pod (SWC-412)" },
+        { stream: "E-Waste & Batteries", color: "#b45309", days: "Every Friday", window: "11:00 AM - 4:00 PM", vehicle: "Tech Park E-Waste Van" },
+        { stream: "Garden & Bulk / C&D", color: "#475569", days: "Mon & Thu (On Request)", window: "1:00 PM - 5:00 PM", vehicle: "South Zone Malba Loader" }
+      ]
+    }
+  ],
+
+  authorities: [
+    {
+      id: "auth-w1-sup",
+      name: "Rajesh Verma",
+      role: "Sanitary Supervisor (Level 1)",
+      department: "Door-to-Door Collection & Street Sweeping",
+      wardId: "ward-1",
+      wardLabel: "Ward 01 — Central Market & Civil Lines",
+      phone: "+919811010101",
+      displayPhone: "+91 98110-10101",
+      whatsapp: "919811010101",
+      email: "supervisor.ward1@swachhcity.gov.in",
+      hours: "6:30 AM - 2:30 PM (Daily)"
+    },
+    {
+      id: "auth-w1-si",
+      name: "Anita Deshmukh",
+      role: "Sanitary Inspector (Level 2)",
+      department: "Central Zone Sanitation & Bin Monitoring",
+      wardId: "ward-1",
+      wardLabel: "Ward 01 — Central Market & Civil Lines",
+      phone: "+919811010102",
+      displayPhone: "+91 98110-10102",
+      whatsapp: "919811010102",
+      email: "inspector.central@swachhcity.gov.in",
+      hours: "9:00 AM - 6:00 PM (Mon - Sat)"
+    },
+    {
+      id: "auth-w2-sup",
+      name: "Harpreet Singh",
+      role: "Sanitary Supervisor (Level 1)",
+      department: "North Zone Collection & Composting",
+      wardId: "ward-2",
+      wardLabel: "Ward 04 — Green Park & Sector 14",
+      phone: "+919811020201",
+      displayPhone: "+91 98110-20201",
+      whatsapp: "919811020201",
+      email: "supervisor.ward4@swachhcity.gov.in",
+      hours: "6:30 AM - 2:30 PM (Daily)"
+    },
+    {
+      id: "auth-w2-si",
+      name: "Meenakshi Iyer",
+      role: "Zonal Sanitary Inspector (Level 2)",
+      department: "North Zone Enforcement & Drain Cleaning",
+      wardId: "ward-2",
+      wardLabel: "Ward 04 — Green Park & Sector 14",
+      phone: "+919811020202",
+      displayPhone: "+91 98110-20202",
+      whatsapp: "919811020202",
+      email: "inspector.north@swachhcity.gov.in",
+      hours: "9:00 AM - 6:00 PM (Mon - Sat)"
+    },
+    {
+      id: "auth-w3-si",
+      name: "Suresh Kulkarni",
+      role: "Sanitary Inspector (Level 2)",
+      department: "West Zone Market & Lakefront Cleanup",
+      wardId: "ward-3",
+      wardLabel: "Ward 07 — Lakeview & Old Town",
+      phone: "+919811030301",
+      displayPhone: "+91 98110-30301",
+      whatsapp: "919811030301",
+      email: "inspector.west@swachhcity.gov.in",
+      hours: "8:00 AM - 7:00 PM (Mon - Sat)"
+    },
+    {
+      id: "auth-w4-si",
+      name: "Farhan Siddiqui",
+      role: "Sanitary Inspector (Level 2)",
+      department: "South Zone & Tech Park E-Waste Drive",
+      wardId: "ward-4",
+      wardLabel: "Ward 12 — Tech Park & South Enclave",
+      phone: "+919811040401",
+      displayPhone: "+91 98110-40401",
+      whatsapp: "919811040401",
+      email: "inspector.south@swachhcity.gov.in",
+      hours: "9:00 AM - 6:00 PM (Mon - Sat)"
+    },
+    {
+      id: "auth-ewaste",
+      name: "Dr. Kavita Nair",
+      role: "Nodal Officer — E-Waste & Hazardous",
+      department: "Authorized E-Waste, Mercury & Bio-Medical Desk",
+      wardId: "all",
+      wardLabel: "All Wards — Citywide Special Waste Desk",
+      phone: "+911123456799",
+      displayPhone: "+91 11-2345-6799",
+      whatsapp: "919811050500",
+      email: "hazardous.desk@swachhcity.gov.in",
+      hours: "9:30 AM - 5:30 PM (Mon - Sat)"
+    },
+    {
+      id: "auth-chief",
+      name: "Vikramaditya Rao",
+      role: "Chief Health & Sanitation Officer (Level 3)",
+      department: "Municipal Escalation & Contractor Compliance",
+      wardId: "all",
+      wardLabel: "All Wards — Municipal Headquarters",
+      phone: "+911123456700",
+      displayPhone: "+91 11-2345-6700",
+      whatsapp: "919811099999",
+      email: "chief.sanitation@swachhcity.gov.in",
+      hours: "10:00 AM - 6:00 PM (Mon - Fri)"
+    }
+  ]
+};
+
+  </script>
+  <script>
+/* ==========================================================================
+   Project Swachh — Application Logic
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const data = window.SWACHH_DATA;
+  if (!data) return;
+
+  const STORAGE_KEYS = {
+    ward: "swachh_active_ward",
+    tickets: "swachh_citizen_tickets",
+    checklist: "swachh_readiness_checklist"
+  };
+
+  const state = {
+    activeWardId: localStorage.getItem(STORAGE_KEYS.ward) || data.wards[0].id,
+    activeCategoryId: "all",
+    wasteSearchQuery: "",
+    authorityWardFilter: "all",
+    authoritySearchQuery: "",
+    tickets: loadJSON(STORAGE_KEYS.tickets, []),
+    checklist: loadJSON(STORAGE_KEYS.checklist, {})
+  };
+
+  // Helpers
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota errors gracefully
+    }
+  }
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getCategory(categoryId) {
+    return (
+      data.wasteCategories.find((c) => c.id === categoryId) ||
+      data.wasteCategories[0]
+    );
+  }
+
+  function getWard(wardId) {
+    return data.wards.find((w) => w.id === wardId) || data.wards[0];
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 3200);
+  }
+
+  function copyToClipboard(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast(successMsg || "Copied to clipboard"))
+        .catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg || "Copied to clipboard");
+    } catch {
+      showToast("Copy failed — please copy manually.");
+    }
+    document.body.removeChild(textarea);
+  }
+
+  // ========================================================================
+  // Ward Synchronization
+  // ========================================================================
+
+  function populateWardSelects() {
+    const wardSelectIds = [
+      "active-ward-select",
+      "schedule-ward-filter",
+      "pickup-ward",
+      "issue-ward",
+      "drawer-ward-select"
+    ];
+
+    const optionsMarkup = data.wards
+      .map((w) => `<option value="${escapeHTML(w.id)}">${escapeHTML(w.name)}</option>`)
+      .join("");
+
+    wardSelectIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = optionsMarkup;
+      el.value = state.activeWardId;
+      el.addEventListener("change", (e) => setActiveWard(e.target.value));
+    });
+
+    const authFilter = document.getElementById("authority-ward-filter");
+    if (authFilter) {
+      authFilter.innerHTML =
+        `<option value="all">All Wards &amp; Citywide Desks</option>` + optionsMarkup;
+      authFilter.value = state.authorityWardFilter;
+      authFilter.addEventListener("change", (e) => {
+        state.authorityWardFilter = e.target.value;
+        renderAuthorities();
+      });
+    }
+  }
+
+  function setActiveWard(wardId) {
+    state.activeWardId = wardId;
+    localStorage.setItem(STORAGE_KEYS.ward, wardId);
+
+    [
+      "active-ward-select",
+      "schedule-ward-filter",
+      "pickup-ward",
+      "issue-ward",
+      "drawer-ward-select"
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && el.value !== wardId) el.value = wardId;
+    });
+
+    renderWardSchedule();
+    renderDrawerOfficers();
+  }
+
+  function renderWardSchedule() {
+    const ward = getWard(state.activeWardId);
+
+    const summary = document.getElementById("ward-next-summary");
+    if (summary) summary.textContent = ward.nextPickupSummary;
+
+    const title = document.getElementById("schedule-ward-title");
+    const meta = document.getElementById("schedule-ward-meta");
+    const badge = document.getElementById("van-status-badge");
+    const tbody = document.getElementById("schedule-table-body");
+
+    if (title) title.textContent = ward.name;
+    if (meta) meta.textContent = `${ward.zone} • Assigned Vehicle: ${ward.vanCode}`;
+    if (badge) badge.textContent = ward.vanStatus;
+
+    if (tbody) {
+      tbody.innerHTML = ward.schedules
+        .map(
+          (row) => `
+          <tr>
+            <td>
+              <span class="stream-dot" style="background:${escapeHTML(row.color)}"></span>
+              <strong>${escapeHTML(row.stream)}</strong>
+            </td>
+            <td>${escapeHTML(row.days)}</td>
+            <td>${escapeHTML(row.window)}</td>
+            <td>${escapeHTML(row.vehicle)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+  }
+
+  // ========================================================================
+  // Readiness Checklist
+  // ========================================================================
+
+  function initReadinessChecklist() {
+    const checkboxes = document.querySelectorAll("[data-checklist-item]");
+    checkboxes.forEach((box) => {
+      const key = box.getAttribute("data-checklist-item");
+      box.checked = Boolean(state.checklist[key]);
+      box.addEventListener("change", () => {
+        state.checklist[key] = box.checked;
+        saveJSON(STORAGE_KEYS.checklist, state.checklist);
+      });
+    });
+  }
+
+  // ========================================================================
+  // Disposal Guide (Categories, Search, Filter, Detail Modal)
+  // ========================================================================
+
+  function renderCategoryOverview() {
+    const grid = document.getElementById("category-overview-grid");
+    const pills = document.getElementById("category-filter-pills");
+
+    if (grid) {
+      grid.innerHTML = data.wasteCategories
+        .map((cat) => {
+          const isSelected = state.activeCategoryId === cat.id;
+          return `
+            <article
+              class="category-card ${isSelected ? "is-selected" : ""}"
+              style="border-top-color:${escapeHTML(cat.color)}"
+              data-select-category="${escapeHTML(cat.id)}"
+              tabindex="0"
+              role="button"
+              aria-pressed="${isSelected}"
+            >
+              <div class="category-card__top">
+                <span class="category-card__bin" style="background:${escapeHTML(cat.bgColor)};color:${escapeHTML(cat.color)}">
+                  ${escapeHTML(cat.binLabel)}
+                </span>
+              </div>
+              <h3>${escapeHTML(cat.name)}</h3>
+              <p>${escapeHTML(cat.summary)}</p>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll("[data-select-category]").forEach((card) => {
+        const handler = () => {
+          const id = card.getAttribute("data-select-category");
+          state.activeCategoryId = state.activeCategoryId === id ? "all" : id;
+          renderCategoryOverview();
+          renderFilterPills();
+          renderWasteItems();
+        };
+        card.addEventListener("click", handler);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handler();
+          }
+        });
+      });
+    }
+
+    renderFilterPills();
+  }
+
+  function renderFilterPills() {
+    const pills = document.getElementById("category-filter-pills");
+    if (!pills) return;
+
+    const allButton = `
+      <button type="button" class="filter-pill ${state.activeCategoryId === "all" ? "is-active" : ""}" data-pill-cat="all">
+        All Waste Types (${data.wasteItems.length})
+      </button>
+    `;
+
+    const catButtons = data.wasteCategories
+      .map((cat) => {
+        const count = data.wasteItems.filter((item) => item.categoryId === cat.id).length;
+        return `
+          <button
+            type="button"
+            class="filter-pill ${state.activeCategoryId === cat.id ? "is-active" : ""}"
+            data-pill-cat="${escapeHTML(cat.id)}"
+          >
+            ${escapeHTML(cat.name)} (${count})
+          </button>
+        `;
+      })
+      .join("");
+
+    pills.innerHTML = allButton + catButtons;
+    pills.querySelectorAll("[data-pill-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeCategoryId = btn.getAttribute("data-pill-cat");
+        renderCategoryOverview();
+        renderFilterPills();
+        renderWasteItems();
+      });
+    });
+  }
+
+  function renderWasteItems() {
+    const grid = document.getElementById("waste-items-grid");
+    const emptyState = document.getElementById("waste-empty-state");
+    if (!grid) return;
+
+    const query = state.wasteSearchQuery.trim().toLowerCase();
+
+    const filtered = data.wasteItems.filter((item) => {
+      const catMatch =
+        state.activeCategoryId === "all" || item.categoryId === state.activeCategoryId;
+      if (!catMatch) return false;
+      if (!query) return true;
+
+      const haystack = [
+        item.name,
+        item.binInstruction,
+        item.shortTip,
+        ...(item.keywords || [])
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(query);
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = "";
+      if (emptyState) emptyState.hidden = false;
+      return;
+    }
+
+    if (emptyState) emptyState.hidden = true;
+
+    grid.innerHTML = filtered
+      .map((item) => {
+        const cat = getCategory(item.categoryId);
+        return `
+          <article class="waste-card">
+            <div>
+              <div class="waste-card__head">
+                <span class="category-pill" style="background:${escapeHTML(cat.bgColor)};color:${escapeHTML(cat.color)}">
+                  ${escapeHTML(cat.binLabel)}
+                </span>
+              </div>
+              <h3>${escapeHTML(item.name)}</h3>
+              <p>${escapeHTML(item.shortTip)}</p>
+            </div>
+            <div>
+              <div class="waste-card__bin-note">
+                Drop-off: ${escapeHTML(item.binInstruction)}
+              </div>
+              <div class="waste-card__footer" style="margin-top:10px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-open-item="${escapeHTML(item.id)}">
+                  Step-by-Step Guide
+                </button>
+                ${
+                  item.categoryId === "ewaste" ||
+                  item.categoryId === "hazardous" ||
+                  item.categoryId === "cd"
+                    ? `<button type="button" class="btn btn-ghost btn-sm" data-book-item="${escapeHTML(item.name)}">Book Pickup</button>`
+                    : ""
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-open-item]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openDisposalModal(btn.getAttribute("data-open-item"));
+      });
+    });
+
+    grid.querySelectorAll("[data-book-item]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pickupSection = document.getElementById("request-pickup");
+        activateCollectionTab("pickup");
+        if (pickupSection) pickupSection.scrollIntoView({ behavior: "smooth" });
+        showToast("Fill in your details below to book a special pickup.");
+      });
+    });
+  }
+
+  function openDisposalModal(itemId) {
+    const item = data.wasteItems.find((i) => i.id === itemId);
+    if (!item) return;
+    const cat = getCategory(item.categoryId);
+
+    const backdrop = document.getElementById("disposal-modal-backdrop");
+    const catBadge = document.getElementById("modal-item-category");
+    const title = document.getElementById("modal-item-title");
+    const body = document.getElementById("modal-item-body");
+
+    if (catBadge) {
+      catBadge.textContent = `${cat.name} • ${cat.binLabel}`;
+      catBadge.style.background = cat.bgColor;
+      catBadge.style.color = cat.color;
+    }
+    if (title) title.textContent = item.name;
+
+    if (body) {
+      body.innerHTML = `
+        <div class="modal-block">
+          <h4>Where It Goes</h4>
+          <p><strong>${escapeHTML(item.binInstruction)}</strong></p>
+        </div>
+        <div class="modal-block">
+          <h4>Responsible Disposal Steps</h4>
+          <ul>
+            ${item.steps.map((s) => `<li>${escapeHTML(s)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="modal-block" style="background:#fef2f2;">
+          <h4>What to Avoid</h4>
+          <ul>
+            ${item.avoid.map((a) => `<li>${escapeHTML(a)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="modal-block" style="background:#f0fdf4;">
+          <h4>Environmental &amp; Civic Impact</h4>
+          <p>${escapeHTML(item.impact)}</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" data-modal-contact>Need Authority Help?</button>
+          <button type="button" class="btn btn-primary" id="modal-done-btn">Got It</button>
+        </div>
+      `;
+
+      const doneBtn = document.getElementById("modal-done-btn");
+      if (doneBtn) doneBtn.addEventListener("click", closeDisposalModal);
+
+      const helpBtn = body.querySelector("[data-modal-contact]");
+      if (helpBtn) {
+        helpBtn.addEventListener("click", () => {
+          closeDisposalModal();
+          openContactDrawer();
+        });
+      }
+    }
+
+    if (backdrop) backdrop.hidden = false;
+  }
+
+  function closeDisposalModal() {
+    const backdrop = document.getElementById("disposal-modal-backdrop");
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  // ========================================================================
+  // Sanitation Authorities Directory & Contact Drawer
+  // ========================================================================
+
+  function renderAuthorities() {
+    const grid = document.getElementById("authorities-grid");
+    if (!grid) return;
+
+    const wardFilter = state.authorityWardFilter;
+    const query = state.authoritySearchQuery.trim().toLowerCase();
+
+    const matches = data.authorities.filter((auth) => {
+      const wardMatch =
+        wardFilter === "all" || auth.wardId === wardFilter || auth.wardId === "all";
+      if (!wardMatch) return false;
+      if (!query) return true;
+
+      const text = `${auth.name} ${auth.role} ${auth.department} ${auth.wardLabel}`.toLowerCase();
+      return text.includes(query);
+    });
+
+    if (matches.length === 0) {
+      grid.innerHTML = `
+        <div class="card" style="grid-column:1 / -1;text-align:center;">
+          <h3>No matching officer found</h3>
+          <p class="muted">Reset the ward filter or use the 24x7 Control Room helpline (1800-11-3600).</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = matches
+      .map((auth) => {
+        const waText = encodeURIComponent(
+          `Hello ${auth.name}, I am contacting from ${auth.wardLabel} regarding a local sanitation matter via Project Swachh.`
+        );
+        const mailSubject = encodeURIComponent(`Sanitation Support - ${auth.wardLabel}`);
+        return `
+          <article class="authority-card">
+            <span class="authority-card__role">${escapeHTML(auth.role)}</span>
+            <h3>${escapeHTML(auth.name)}</h3>
+            <div class="authority-card__meta">
+              <span><strong>Dept:</strong> ${escapeHTML(auth.department)}</span>
+              <span><strong>Area:</strong> ${escapeHTML(auth.wardLabel)}</span>
+              <span><strong>Phone:</strong> ${escapeHTML(auth.displayPhone)}</span>
+              <span><strong>Hours:</strong> ${escapeHTML(auth.hours)}</span>
+            </div>
+            <div class="authority-card__actions">
+              <a href="tel:${escapeHTML(auth.phone)}" class="btn btn-primary btn-sm">Call Now</a>
+              <a
+                href="https://wa.me/${escapeHTML(auth.whatsapp)}?text=${waText}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >WhatsApp</a>
+              <a href="mailto:${escapeHTML(auth.email)}?subject=${mailSubject}" class="btn btn-ghost btn-sm">Email</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy-text="${escapeHTML(auth.displayPhone)}">
+                Copy No.
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function getOfficersForWard(wardId) {
+    return data.authorities.filter(
+      (a) => a.wardId === wardId || a.wardId === "all"
+    );
+  }
+
+  function renderDrawerOfficers() {
+    const container = document.getElementById("drawer-ward-officers");
+    if (!container) return;
+
+    const ward = getWard(state.activeWardId);
+    const officers = getOfficersForWard(state.activeWardId);
+
+    container.innerHTML = officers
+      .map((off) => {
+        const waMsg = encodeURIComponent(
+          `Hello ${off.name}, reaching out regarding sanitation in ${ward.name}.`
+        );
+        return `
+          <div class="drawer-officer-card">
+            <div>
+              <span class="authority-card__role">${escapeHTML(off.role)}</span>
+              <div><strong>${escapeHTML(off.name)}</strong> &bull; <small class="muted">${escapeHTML(off.displayPhone)}</small></div>
+              <small class="muted">${escapeHTML(off.department)}</small>
+            </div>
+            <div class="drawer-officer-actions">
+              <a href="tel:${escapeHTML(off.phone)}" class="btn btn-primary btn-sm">Call</a>
+              <a
+                href="https://wa.me/${escapeHTML(off.whatsapp)}?text=${waMsg}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >WhatsApp</a>
+              <a href="mailto:${escapeHTML(off.email)}" class="btn btn-ghost btn-sm">Email</a>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function openContactDrawer() {
+    const backdrop = document.getElementById("contact-drawer-backdrop");
+    const drawer = document.getElementById("contact-drawer");
+    if (backdrop) backdrop.hidden = false;
+    if (drawer) drawer.hidden = false;
+    renderDrawerOfficers();
+  }
+
+  function closeContactDrawer() {
+    const backdrop = document.getElementById("contact-drawer-backdrop");
+    const drawer = document.getElementById("contact-drawer");
+    if (backdrop) backdrop.hidden = true;
+    if (drawer) drawer.hidden = true;
+  }
+
+  // ========================================================================
+  // Forms & Citizen Tickets Tracker
+  // ========================================================================
+
+  function activateCollectionTab(tabName) {
+    const tabPickup = document.getElementById("tab-pickup");
+    const tabReport = document.getElementById("tab-report");
+    const formPickup = document.getElementById("pickup-form");
+    const formReport = document.getElementById("report-issue");
+
+    const isPickup = tabName === "pickup";
+    if (tabPickup) {
+      tabPickup.classList.toggle("is-active", isPickup);
+      tabPickup.setAttribute("aria-selected", String(isPickup));
+    }
+    if (tabReport) {
+      tabReport.classList.toggle("is-active", !isPickup);
+      tabReport.setAttribute("aria-selected", String(!isPickup));
+    }
+    if (formPickup) formPickup.hidden = !isPickup;
+    if (formReport) formReport.hidden = isPickup;
+  }
+
+  function generateTicketId(prefix) {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `${prefix}-${new Date().getFullYear()}-${num}`;
+  }
+
+  function renderTickets() {
+    const list = document.getElementById("tickets-list");
+    const countBadge = document.getElementById("nav-ticket-count");
+    const openCount = state.tickets.filter((t) => t.status !== "Resolved").length;
+
+    if (countBadge) countBadge.textContent = String(openCount);
+    if (!list) return;
+
+    if (state.tickets.length === 0) {
+      list.innerHTML = `
+        <div class="card empty-state">
+          <h3>No active requests or sanitation reports yet</h3>
+          <p class="muted">Schedule a special pickup or submit a missed-collection report above to generate a tracked authority ticket.</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = state.tickets
+      .map((ticket) => {
+        const isResolved = ticket.status === "Resolved";
+        const ward = getWard(ticket.wardId);
+        const primaryOfficer =
+          data.authorities.find((a) => a.wardId === ticket.wardId) ||
+          data.authorities[0];
+
+        const summaryText =
+          `Ticket ${ticket.id} (${ticket.kind}) | Ward: ${ward.name} | ` +
+          `Subject: ${ticket.title} | Location: ${ticket.location} | Details: ${ticket.details}`;
+
+        const waUrl = `https://wa.me/${primaryOfficer.whatsapp}?text=${encodeURIComponent(summaryText)}`;
+        const mailUrl = `mailto:${primaryOfficer.email}?subject=${encodeURIComponent(
+          `[${ticket.id}] ${ticket.title}`
+        )}&body=${encodeURIComponent(summaryText)}`;
+
+        return `
+          <article class="ticket-card">
+            <div style="flex:1;min-width:240px;">
+              <div style="margin-bottom:8px;">
+                <span class="ticket-card__id">${escapeHTML(ticket.id)}</span>
+                <span class="ticket-status ${isResolved ? "ticket-status--resolved" : "ticket-status--open"}">
+                  ${escapeHTML(ticket.status)}
+                </span>
+              </div>
+              <h3 style="font-size:1.03rem;margin-bottom:4px;">${escapeHTML(ticket.title)}</h3>
+              <p class="muted" style="font-size:0.86rem;">
+                <strong>${escapeHTML(ward.name)}</strong> &bull; ${escapeHTML(ticket.location)} &bull; Created ${escapeHTML(ticket.createdAt)}
+              </p>
+              <p style="font-size:0.88rem;margin-top:6px;">${escapeHTML(ticket.details)}</p>
+              <p class="muted" style="font-size:0.8rem;margin-top:6px;">
+                Assigned Officer: <strong>${escapeHTML(primaryOfficer.name)}</strong> (${escapeHTML(primaryOfficer.displayPhone)})
+              </p>
+            </div>
+            <div class="ticket-card__actions">
+              <a href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Escalate via WhatsApp
+              </a>
+              <a href="${escapeHTML(mailUrl)}" class="btn btn-secondary btn-sm">Email Officer</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy-ticket="${escapeHTML(summaryText)}">
+                Copy Summary
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" data-toggle-ticket="${escapeHTML(ticket.id)}">
+                ${isResolved ? "Reopen" : "Mark Resolved"}
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    list.querySelectorAll("[data-copy-ticket]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyToClipboard(btn.getAttribute("data-copy-ticket"), "Ticket summary copied!");
+      });
+    });
+
+    list.querySelectorAll("[data-toggle-ticket]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-toggle-ticket");
+        const ticket = state.tickets.find((t) => t.id === id);
+        if (!ticket) return;
+        ticket.status = ticket.status === "Resolved" ? "Submitted to Ward Desk" : "Resolved";
+        saveJSON(STORAGE_KEYS.tickets, state.tickets);
+        renderTickets();
+        showToast(`Ticket ${id} marked as ${ticket.status}.`);
+      });
+    });
+  }
+
+  function initForms() {
+    const tabPickup = document.getElementById("tab-pickup");
+    const tabReport = document.getElementById("tab-report");
+    if (tabPickup) tabPickup.addEventListener("click", () => activateCollectionTab("pickup"));
+    if (tabReport) tabReport.addEventListener("click", () => activateCollectionTab("report"));
+
+    // Default preferred date to tomorrow
+    const dateInput = document.getElementById("pickup-date");
+    if (dateInput) {
+      const tomorrow = new Date(Date.now() + 86400000);
+      dateInput.value = tomorrow.toISOString().split("T")[0];
+      dateInput.min = new Date().toISOString().split("T")[0];
+    }
+
+    const pickupForm = document.getElementById("pickup-form");
+    if (pickupForm) {
+      pickupForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("pickup-name").value.trim();
+        const phone = document.getElementById("pickup-phone").value.trim();
+        const wardId = document.getElementById("pickup-ward").value;
+        const type = document.getElementById("pickup-type").value;
+        const date = document.getElementById("pickup-date").value;
+        const slot = document.getElementById("pickup-slot").value;
+        const address = document.getElementById("pickup-address").value.trim();
+
+        const ticket = {
+          id: generateTicketId("PKP"),
+          kind: "Pickup Request",
+          wardId,
+          title: `${type} Pickup`,
+          location: address,
+          details: `Requested by ${name} (${phone}) for ${date}, ${slot}.`,
+          status: "Scheduled",
+          createdAt: new Date().toLocaleDateString()
+        };
+
+        state.tickets.unshift(ticket);
+        saveJSON(STORAGE_KEYS.tickets, state.tickets);
+        renderTickets();
+        pickupForm.reset();
+        if (dateInput) dateInput.value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+        document.getElementById("pickup-ward").value = state.activeWardId;
+        showToast(`Pickup scheduled! Ticket ID: ${ticket.id}`);
+        document.getElementById("my-tickets").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const issueForm = document.getElementById("report-issue");
+    if (issueForm) {
+      issueForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const category = document.getElementById("issue-category").value;
+        const urgency = document.getElementById("issue-urgency").value;
+        const wardId = document.getElementById("issue-ward").value;
+        const contact = document.getElementById("issue-contact").value.trim();
+        const location = document.getElementById("issue-location").value.trim();
+        const details = document.getElementById("issue-details").value.trim();
+
+        const ticket = {
+          id: generateTicketId("SWC"),
+          kind: "Sanitation Complaint",
+          wardId,
+          title: `${category} (${urgency})`,
+          location,
+          details: `${details} — Reported by ${contact}`,
+          status: "Submitted to Ward Desk",
+          createdAt: new Date().toLocaleDateString()
+        };
+
+        state.tickets.unshift(ticket);
+        saveJSON(STORAGE_KEYS.tickets, state.tickets);
+        renderTickets();
+        issueForm.reset();
+        document.getElementById("issue-ward").value = state.activeWardId;
+        showToast(`Report logged! Ticket ID: ${ticket.id}`);
+        document.getElementById("my-tickets").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const clearResolvedBtn = document.getElementById("clear-resolved-btn");
+    if (clearResolvedBtn) {
+      clearResolvedBtn.addEventListener("click", () => {
+        const before = state.tickets.length;
+        state.tickets = state.tickets.filter((t) => t.status !== "Resolved");
+        if (state.tickets.length === before) {
+          showToast("No resolved tickets to clear.");
+          return;
+        }
+        saveJSON(STORAGE_KEYS.tickets, state.tickets);
+        renderTickets();
+        showToast("Cleared resolved tickets.");
+      });
+    }
+
+    // Drawer Direct Message Composer
+    const dmForm = document.getElementById("drawer-direct-msg-form");
+    if (dmForm) {
+      dmForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const submitter = e.submitter;
+        const channel = submitter ? submitter.getAttribute("data-channel") : "whatsapp";
+        const ward = getWard(state.activeWardId);
+        const officer =
+          data.authorities.find((a) => a.wardId === state.activeWardId) ||
+          data.authorities[0];
+
+        const subject = document.getElementById("dm-subject").value;
+        const location = document.getElementById("dm-location").value.trim();
+        const message = document.getElementById("dm-message").value.trim();
+
+        const composed =
+          `[Project Swachh - ${ward.name}]\n` +
+          `Subject: ${subject}\n` +
+          `Location: ${location}\n` +
+          `Details: ${message}`;
+
+        if (channel === "email") {
+          window.location.href = `mailto:${officer.email}?subject=${encodeURIComponent(
+            `${subject} - ${ward.name}`
+          )}&body=${encodeURIComponent(composed)}`;
+        } else {
+          window.open(
+            `https://wa.me/${officer.whatsapp}?text=${encodeURIComponent(composed)}`,
+            "_blank",
+            "noopener,noreferrer"
+          );
+        }
+        showToast(`Opening ${channel === "email" ? "Email" : "WhatsApp"} for ${officer.name}...`);
+      });
+    }
+
+    const dmCopyBtn = document.getElementById("dm-copy-btn");
+    if (dmCopyBtn) {
+      dmCopyBtn.addEventListener("click", () => {
+        const ward = getWard(state.activeWardId);
+        const subject = document.getElementById("dm-subject").value;
+        const location = document.getElementById("dm-location").value.trim();
+        const message = document.getElementById("dm-message").value.trim();
+        const composed =
+          `[Project Swachh - ${ward.name}]\nSubject: ${subject}\nLocation: ${location || "N/A"}\nDetails: ${message || "N/A"}`;
+        copyToClipboard(composed, "Message copied! You can paste it in SMS or WhatsApp.");
+      });
+    }
+  }
+
+  // ========================================================================
+  // Search & Global Event Bindings
+  // ========================================================================
+
+  function initSearchAndEvents() {
+    const heroForm = document.getElementById("hero-search-form");
+    const heroInput = document.getElementById("hero-waste-search");
+    const guideInput = document.getElementById("guide-search-input");
+
+    if (heroForm && heroInput) {
+      heroForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.wasteSearchQuery = heroInput.value;
+        state.activeCategoryId = "all";
+        if (guideInput) guideInput.value = heroInput.value;
+        renderCategoryOverview();
+        renderWasteItems();
+        document.getElementById("disposal-guide").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    if (guideInput) {
+      guideInput.addEventListener("input", () => {
+        state.wasteSearchQuery = guideInput.value;
+        renderWasteItems();
+      });
+    }
+
+    document.querySelectorAll("[data-quick-search]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const term = chip.getAttribute("data-quick-search");
+        state.wasteSearchQuery = term;
+        state.activeCategoryId = "all";
+        if (heroInput) heroInput.value = term;
+        if (guideInput) guideInput.value = term;
+        renderCategoryOverview();
+        renderWasteItems();
+        document.getElementById("disposal-guide").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const authSearch = document.getElementById("authority-search-input");
+    if (authSearch) {
+      authSearch.addEventListener("input", () => {
+        state.authoritySearchQuery = authSearch.value;
+        renderAuthorities();
+      });
+    }
+
+    // Open Contact Drawer triggers
+    document.querySelectorAll("[data-open-contact-menu]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mobileNav = document.getElementById("mobile-nav-panel");
+        const mobileToggle = document.getElementById("mobile-nav-toggle");
+        if (mobileNav && !mobileNav.hidden) {
+          mobileNav.hidden = true;
+          if (mobileToggle) mobileToggle.setAttribute("aria-expanded", "false");
+        }
+        openContactDrawer();
+      });
+    });
+
+    const closeDrawerBtn = document.getElementById("close-contact-drawer");
+    const drawerBackdrop = document.getElementById("contact-drawer-backdrop");
+    if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeContactDrawer);
+    if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeContactDrawer);
+
+    // Modal close triggers
+    const closeModalBtn = document.getElementById("close-disposal-modal");
+    const modalBackdrop = document.getElementById("disposal-modal-backdrop");
+    if (closeModalBtn) closeModalBtn.addEventListener("click", closeDisposalModal);
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeDisposalModal();
+      });
+    }
+
+    // Escape closes drawer/modal
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeContactDrawer();
+        closeDisposalModal();
+      }
+    });
+
+    // Global copy delegation
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-copy-text]");
+      if (target) {
+        const text = target.getAttribute("data-copy-text");
+        copyToClipboard(text, `Copied ${text}`);
+      }
+    });
+
+    // Prefill report tab links
+    document.querySelectorAll("[data-prefill-issue]").forEach((link) => {
+      link.addEventListener("click", () => {
+        activateCollectionTab("report");
+      });
+    });
+
+    // Mobile Nav Toggle
+    const mobileToggle = document.getElementById("mobile-nav-toggle");
+    const mobilePanel = document.getElementById("mobile-nav-panel");
+    if (mobileToggle && mobilePanel) {
+      mobileToggle.addEventListener("click", () => {
+        const nextHidden = !mobilePanel.hidden;
+        mobilePanel.hidden = nextHidden;
+        mobileToggle.setAttribute("aria-expanded", String(!nextHidden));
+      });
+      mobilePanel.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobilePanel.hidden = true;
+          mobileToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+  }
+
+  // Initialize App
+  populateWardSelects();
+  renderWardSchedule();
+  initReadinessChecklist();
+  renderCategoryOverview();
+  renderWasteItems();
+  renderAuthorities();
+  renderTickets();
+  initForms();
+  initSearchAndEvents();
+})();
+
+  </script>
+</body>
+</html>
